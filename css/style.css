@@ -440,6 +440,42 @@ h2+.info {
     border-radius: 4px;
 }
 
+/* 휴대폰 화면 세 개씩 */
+.phones {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.phones img {
+    aspect-ratio: 720 / 1470;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgb(18 44 79 / 0.14);
+}
+
+/* 페이지 안에서 작품으로 바로 가기 */
+.jump {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: -10px 0 60px;
+}
+
+.jump a {
+    padding: 10px 20px;
+    border: 1px solid rgb(18 44 79 / 0.3);
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.jump a:hover {
+    background: var(--sky);
+}
+
+section.detail>article {
+    scroll-margin-top: 40px;
+}
+
 /* 작품 이름 아래의 분류 */
 section li>em {
     display: block;
