@@ -441,26 +441,27 @@ section.detail article .share {
     padding-top: 40px;
 }
 
-#featured>ul {
-    flex-wrap: nowrap;
-    gap: 15px;
+/* 메인: 가로로 넓은 작품 칸 */
+section.wide>ul {
+    justify-content: center;
+    gap: 50px 15px;
 }
 
-#featured>ul>li {
+section.wide>ul>li {
     width: 500px;
 }
 
-#featured a {
+section.wide>ul a {
     display: block;
     width: 100%;
     text-align: center;
 }
 
-#featured .img-wrap {
+section.wide .img-wrap {
     aspect-ratio: 16 / 9;
 }
 
-#featured strong {
+section.wide>ul strong {
     display: block;
     margin: 20px 0 10px;
     font-size: 20px;
@@ -468,13 +469,18 @@ section.detail article .share {
     transition: all 0.2s;
 }
 
-#featured a:hover strong {
+section.wide>ul a:hover strong {
     color: var(--point-color);
 }
 
-#featured span {
+section.wide>ul span {
     font-size: 15px;
     color: #c7c7c7;
+}
+
+/* 작품이 하나뿐인 칸은 크게 보여준다 */
+section.wide>ul>li:only-child {
+    width: 860px;
 }
 
 /* 피그마 페이지: 여러 화면을 이어서 보여주기 */
