@@ -133,20 +133,6 @@ nav>ul>li>a:hover {
     box-shadow: 0 3px 0 var(--point-color);
 }
 
-.ment {
-    text-align: center;
-    margin: 70px 0;
-    font-size: 28px;
-    line-height: 1.5;
-    font-weight: 500;
-    letter-spacing: 0.5px;
-}
-
-.ment>strong {
-    color: var(--deep-ocean);
-    font-size: 30px;
-}
-
 section {}
 
 section>h2 {
@@ -198,6 +184,14 @@ section.detail>.lead,
 #nature-breeze>.lead {
     margin-bottom: 40px;
     text-align: center;
+}
+
+/* 제목 아래의 제작 기간 */
+.period {
+    margin: -20px 0 50px;
+    text-align: center;
+    font-size: 15px;
+    color: var(--sub-text-color);
 }
 
 /* 졸업 작품 페이지: 종이비행기 사진 위의 로고 */
@@ -1221,7 +1215,7 @@ section.detail article .share {
 
 /* 대표 작품 */
 #featured>h2 {
-    padding-top: 40px;
+    padding-top: 90px;
 }
 
 #featured>ul {
