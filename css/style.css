@@ -181,12 +181,40 @@ section.portrait .img-wrap {
     justify-content: center;
 }
 
+#nature-breeze>.lead {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+/* 졸업 작품 페이지: 종이비행기 사진 위의 로고 */
+.logo-cover {
+    display: grid;
+    align-items: center;
+    aspect-ratio: 17 / 8;
+    padding-left: 44px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.35) 45%, transparent 70%), url(../images/main/banner-nature.jpg) center / cover;
+}
+
+.logo-cover>img {
+    width: 340px;
+}
+
+.stack {
+    display: grid;
+    gap: 20px;
+}
+
 .insta-links {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
     gap: 12px;
     margin-top: 40px;
+}
+
+.part+.insta-links {
+    margin-top: 0;
 }
 
 .insta-links a {
