@@ -1413,13 +1413,6 @@ section.wide>ul>li:only-child {
     position: relative;
     margin-top: 230px;
     padding-bottom: 120px;
-    /* 글이 없는 양옆에 놓은 종이 조각 */
-    background:
-        url(../images/paper/scraps-1.svg) left 30px top 470px no-repeat,
-        url(../images/paper/scraps-2.svg) right 20px top 880px no-repeat,
-        url(../images/paper/scraps-3.svg) left 50px top 1520px no-repeat,
-        url(../images/paper/scraps-1.svg) right 30px bottom 860px no-repeat,
-        url(../images/paper/scraps-2.svg) left 30px bottom 190px no-repeat;
 }
 
 /* 창 양끝까지 이어지는 종이 바탕 */
