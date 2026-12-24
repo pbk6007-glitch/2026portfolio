@@ -129,9 +129,28 @@ section>ul>li {
 
 section .img-wrap {
     overflow: hidden;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 4px;
+}
+
+section.poster .img-wrap {
+    aspect-ratio: 5 / 7;
+}
+
+section.portrait .img-wrap {
+    aspect-ratio: 2 / 3;
+}
+
+/* 졸업 작품: 페이지 맨 아래 여유 공간 */
+#nature-breeze {
+    padding-bottom: 200px;
 }
 
 section img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     border-radius: 4px;
     transition: all 0.3s;
 }
@@ -184,4 +203,72 @@ footer{
 
 .top-button>img:hover{
 background-color: #c7c7c7;
+}
+
+/* 하위 페이지 */
+nav a[aria-current="page"] {
+    color: var(--point-color);
+}
+
+/* 작품을 자르지 않고 원래 비율대로 보여주는 목록 */
+section.gallery>ul {
+    display: block;
+    columns: 4;
+    column-gap: 10px;
+    padding-bottom: 100px;
+}
+
+section.gallery>ul>li {
+    width: 100%;
+    break-inside: avoid;
+    padding-bottom: 40px;
+}
+
+section.gallery .img-wrap {
+    display: block;
+    aspect-ratio: auto;
+    cursor: zoom-in;
+}
+
+section.gallery img {
+    height: auto;
+}
+
+/* 작품 크게 보기 */
+.viewer {
+    margin: auto;
+    border: 0;
+    max-width: 100vw;
+    max-height: 100vh;
+    background: none;
+    color: inherit;
+    text-align: center;
+}
+
+.viewer::backdrop {
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.viewer>img {
+    max-width: 90vw;
+    max-height: 85vh;
+    border-radius: 4px;
+}
+
+.viewer>p {
+    padding: 12px 0;
+}
+
+.viewer-close {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border: 0;
+    border-radius: 50%;
+    background-color: white;
+    color: #202020;
+    font-size: 28px;
+    line-height: 1;
 }
