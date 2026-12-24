@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> 핸드폰 동영상</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dongle&display=swap" rel="stylesheet">
+
+    <!-- 네이버 웹 폰트 (나눔스퀘어 네오) -->
+    <link href="https://hangeul.pstatic.net/hangeul_static/css/nanum-square-neo.css" rel="stylesheet">
+
+    <style>
+
+        *{/* 모든 요소 공통 스타일 */
+            font-family: 'NanumSquareNeo'; 
+            box-sizing: border-box; /* 크기의 기준을 테두리 선까지로 정하기 */
+            margin: 0; /* 모든 여백 제거 */
+        }
+
+#header {
+    position: relative;
+    width: 100%; 
+    max-width: 1200px;
+    margin: 50px auto;
+    border: 5px solid #000;
+    overflow: hidden;
+}
+
+#iPhone {
+    width: 100%; /* 가로 폭 채우기 */
+    display: block; /* 공간 채우기 */
+    position: relative;
+    z-index: 2; /* 비디오보다 위에 위치 */
+    pointer-events: none; /* 이미지 클릭을 통과시켜 비디오 컨트롤 가능하게 함 */
+}
+
+/* 동영상 위 이미지 (필요시 사용) */
+#sec1 > img { 
+    width: 100%; 
+    display: block;
+}
+
+/* 이미지 뒤 동영상 (아이폰 액정 위치/크기에 맞춰 정밀 조정) */
+#video {
+    position: absolute;
+    /* 액정 안쪽으로 정확히 맞추는 좌표 및 크기 */
+    top: 27%;       /* 위쪽 여백 조정 */
+    left: 21.5%;      /* 왼쪽 여백 조정 */
+    width: 48%;     /* 액정 실제 가로 폭 */
+    height: 38%;    /* 액정 실제 세로 높이 */
+    
+    object-fit: cover; /* 비디오 비율 유지하며 채우기 */
+    border-radius: 28px; /* 아이폰 화면의 곡률(R값)에 맞게 모서리 매끄럽게 처리 */
+    z-index: 1;        /* 아이폰 PNG(z-index: 2) 뒤에 배치 */
+}
+
+/* 영상 좌측 상단 타이틀 문자 */
+#title {
+    position: absolute;
+    top: 30%; 
+    left: 24%;
+    color: #fff; 
+    font-size: 1.3em;
+    z-index: 3; /* 영상과 아이폰보다 맨 위에 표시 */
+    animation: blink 2s linear infinite both;
+}
+
+@keyframes blink {
+    from { opacity: 1; }
+    50% { opacity: .3; }
+    to { opacity: 1; }
+}
+
+            /* @keyframes (애니메이션 정의) */
+            /*  @은 'CSS 엔진(브라우저)에 어떤 행동이나
+            특수한 설정을 수행하라고 지시'하는 역할을 말함*/
+
+
+    </style>
+</head>
+
+
+
+<body>
+
+    <header id="header">
+        <img src="images/iPhone_hand.png" alt="iPhone 이미지" id="iPhone">
+
+        <video src="media/backgroundVideo.mp4" autoplay muted playsinline loop poster id="video"></video>
+
+        <h2 id="title">blue ocean</h2>
+
+    </header>
+    
+</body>
+</html>

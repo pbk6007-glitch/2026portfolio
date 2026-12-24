@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dongle&display=swap" rel="stylesheet">
+
+    <!-- 네이버 웹 폰트 (나눔스퀘어 네오) -->
+    <link href="https://hangeul.pstatic.net/hangeul_static/css/nanum-square-neo.css" rel="stylesheet">
+
+    <style>
+
+        *{/* 모든 요소 공통 스타일 */
+            font-family: 'NanumSquareNeo'; 
+            box-sizing: border-box; /* 크기의 기준을 테두리 선까지로 정하기 */
+            margin: 0; /* 모든 여백 제거 */
+        }
+
+ul { /* 모든 리스트의 부호 없애기 */
+list-style: none;
+padding: 0;
+}
+
+a { /* 모든 링크의 밑줄 없애기 */
+text-decoration: none;
+}
+
+#header {
+    width: 100%; max-width: 1200px;
+    margin: auto;
+    border: 5px solid #f00;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 배경 이미지를 제외한 모든 이미지를 헤더 안으로 이동하기 */
+#long2, #long3, #long4, #long5, #long6, #long7{
+    position: absolute; top: 0; left: 0;
+} 
+
+#long8 {
+    position: absolute; top: 5%; left: 5%;
+    width: 10% !important;
+    z-index: 10;
+}
+
+/* 헤더 안의 모든 이미지를 헤더의 크기 맞추기 */
+#header > img {
+    width: 100%; display: block;
+}
+
+#long1 {z-index: 1;}
+
+/* 롱셰도우용 애니메이션 */
+@keyframes long {
+    from {transform: translate(56.25%, 100%);}
+    to {transform: translate(0, 0);}
+}
+
+
+#long2 {top: 10%; animation: long 0.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) both;}
+#long3 {top: 10%; animation: long 0.5s 0.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) both;}
+#long4 {top: 10%; animation: long 0.5s 0.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) both;}
+#long5 {top: 10%; animation: long 0.5s 0.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) both;}
+
+#long6 {top: 10%; z-index: 6;}
+#long7 {top: 10%; z-index: 7;}
+
+/* 상단 타이틀용 애니메이션 */
+@keyframes title {
+    from {transform: translateX(-200%); opacity: 0;}
+    to {transform: translateX(0); opacity: 1;}
+}
+
+#long8 {animation: title 0.8s 1s ease-out both;}
+
+
+#contents { /*섹션 영역*/
+    width: 100%; max-width: 1200px;
+    margin: 50px auto;
+}
+
+#video { /* 섹션 안의 비디오 */
+    width: 100%; display: block;
+}
+
+    </style>
+</head>
+
+
+<body>
+    
+    <header id="header">         <!-- 헤더 영역 -->
+    
+        <img src="images/long_cloud background.jpg" alt="G마켓" id="long1">
+        <img src="images/long_1.png" alt="G마켓" id="long2">
+        <img src="images/long_2.png" alt="G마켓" id="long3">
+        <img src="images/long_3.png" alt="G마켓" id="long4">
+        <img src="images/long_4.png" alt="G마켓" id="long5">
+        <img src="images/long_airplane.png" alt="G마켓" id="long6">
+        <img src="images/long_human.png" alt="G마켓" id="long7">
+        <img src="images/long_GMarket logo.png" alt="G마켓" id="long8">
+    
+    
+    </header>
+
+    <section id="contents">
+        <video src="media/Gmarket.mp4" autoplay muted playsinline loop id="video"></video>
+    </section>
+</body>
+</html>

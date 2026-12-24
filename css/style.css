@@ -498,3 +498,27 @@ section.detail article .share {
     font-size: 18px;
     font-weight: 500;
 }
+
+/* 웹 페이지: 가로 1280px 화면을 작품 칸 폭(860px)에 맞춰 줄여서 보여준다 */
+.web-desc {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.web-frame {
+    --scale: calc(860 / 1280);
+    width: 860px;
+    height: calc(var(--h) * var(--scale) * 1px);
+    overflow: hidden;
+    border-radius: 4px;
+    background-color: #fff;
+}
+
+.web-frame>iframe {
+    display: block;
+    width: 1280px;
+    height: calc(var(--h) * 1px);
+    border: 0;
+    transform: scale(var(--scale));
+    transform-origin: 0 0;
+}

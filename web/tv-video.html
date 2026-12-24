@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tv 동영상</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dongle&display=swap" rel="stylesheet">
+
+    <!-- 네이버 웹 폰트 (나눔스퀘어 네오) -->
+    <link href="https://hangeul.pstatic.net/hangeul_static/css/nanum-square-neo.css" rel="stylesheet">
+
+    <style>
+
+        *{/* 모든 요소 공통 스타일 */
+            font-family: 'NanumSquareNeo'; 
+            box-sizing: border-box; /* 크기의 기준을 테두리 선까지로 정하기 */
+            margin: 0; /* 모든 여백 제거 */
+        }
+
+        #header {
+            width: 100%; max-width: 1200px;
+            margin: auto;
+            border: 5px solid #000;
+        }
+
+        #tv {
+            width: 100%; /*  가로 폭 채우기 */
+            display: block; /* 공간 채우기 */
+
+        }
+
+            /*동영상 위 이미지*/
+            #sec1 > img { width: 100%; display: block;}
+    
+            /*이미지 뒤 동영상*/
+            #video {
+                position: absolute;
+                top: 10%; left: 5%;
+                width: 67%;
+                z-index: -1; /* 상하 순서 조절 */
+                /* 내 영상을 봐가면서 비율을 맞춰주면 됨 */
+            }
+
+            /* 영상 좌측 상단 타이틀 문자 */
+            #title {
+                position: absolute;
+                top: 23%; left: 28%;
+                color: #fff; 
+                animation: blink 2s linear infinite both;
+            }
+            @keyframes blink {
+                from { opacity: 1;} /* from = 0% (애니메이션 시작 순간)*/
+                50% { opacity: .3;} /* 50% = 전체 시간의 절반이 지난 순간 (2s 기준으로 1초 시점) */
+                to { opacity: 1;} /* to = 100% (애니메이션이 끝나는 순간) */
+            }
+
+            /* @keyframes (애니메이션 정의) */
+            /*  @은 'CSS 엔진(브라우저)에 어떤 행동이나
+            특수한 설정을 수행하라고 지시'하는 역할을 말함*/
+
+
+    </style>
+</head>
+
+
+
+<body>
+
+    <header id="header">
+        <img src="images/tv_Console.png" alt="TV 이미지" id="tv">
+
+        <video src="media/backgroundVideo.mp4" autoplay muted playsinline loop poster id="video"></video>
+
+        <h2 id="title">blue ocean</h2>
+
+    </header>
+    
+</body>
+</html>

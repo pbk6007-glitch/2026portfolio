@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dongle&display=swap" rel="stylesheet">
+
+    <!-- 네이버 웹 폰트 (나눔스퀘어 네오) -->
+    <link href="https://hangeul.pstatic.net/hangeul_static/css/nanum-square-neo.css" rel="stylesheet">
+
+
+
+
+
+    <style>
+
+/* 눈누 폰트 (펴진 고딕) */
+
+@font-face {
+    font-family: 'PyeojinGothic';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2504-1@1.0/PyeojinGothic-Light.woff2') format('woff2');
+    font-weight: 300;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'PyeojinGothic';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2504-1@1.0/PyeojinGothic-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'PyeojinGothic';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2504-1@1.0/PyeojinGothic-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+}
+
+        *{/* 모든 요소 공통 스타일 */
+            font-family: 'NanumSquareNeo'; 
+            box-sizing: border-box; /* 크기의 기준을 테두리 선까지로 정하기 */
+            margin: 0; /* 모든 여백 제거 */
+        }
+        #header {
+            width: 100%;
+            background: url(images/car-bg-w.jpg) no-repeat;
+            background-size: cover;
+        }
+
+        #headerBox{ /* 헤더 내부 공간 */
+            width: 100%; max-width: 1200px;
+            margin: auto;
+            padding: 1em;
+            border: 1px solid #000;
+            position: relative;
+        }
+
+        #title1 {   /* 메인 카피 */
+            font-family: 'PyeojinGothic';
+            font-weight: 700;
+            font-size: 2.5em;
+            animation: title 0.5s 0.7s ease-out both; /* 타이틀 애니메이션 적용 */
+        }
+        #title2 {   /* 서브 카피 */
+            font-family: 'PyeojinGothic';
+            font-weight: 300;
+            font-size: 1.3em;
+            margin-top: 0.2em;
+            animation: title 0.5s 0.9s ease-out both; /* 타이틀 애니메이션 적용 */
+        }
+
+        #vehicle {  /* 자동차 이미지 */
+            width: 100%; display: block;
+            animation: vehicle 0.5s cubic-bezier(0,0,0,0.98) both; /* 자동차 애니메이션 적용 */
+        }
+
+        #motion {    /*자동차 모션 이미지*/
+        position: absolute;
+        bottom: 1em;
+        left: 0;
+        width: 100%;
+        animation: motion 1s 0.2s cubic-bezier(0,0,0,0.98) both;
+        }
+
+
+
+        /* 자동차 애니메이션 */
+        @keyframes vehicle {
+            from {transform: translateX(100%);}
+            to {transform: translateX(0);}
+        }
+
+        /*자동차 모션 이미지 애니메이션*/
+        @keyframes motion {   
+            from { transform: translateX(100%); opacity: 0.5;}
+            to { transform: translateX(0); opacity: 0;}
+        }
+
+        /* 타이틀 애니메이션 */
+        @keyframes title {
+            from {transform: translateY(100%); opacity: 0;}
+            to {transform: translateY(0); opacity: 1;}
+        }
+        
+    </style>
+</head>
+
+
+
+<body>
+    
+    <header id="header">
+
+        <div id="headerBox">
+            <h1 id="title1">SONATA The Edge</h1>
+            <p id="title2">익숙함도 완전히 새롭게</p>
+
+            <img src="images/vehicle_sonata_motion.png" alt="자동차 모션 이미지" id="motion">
+            <img src="images/vehicle_sonata.png" alt="Sonata The Edge" id="vehicle">
+            
+            
+        </div>
+
+    </header>
+</body>
+</html>
