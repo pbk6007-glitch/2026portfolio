@@ -273,23 +273,23 @@ section.gallery img {
     line-height: 1;
 }
 
-/* 세로로 긴 상세페이지는 줄이지 않고 스크롤해서 보기 */
-.viewer.long>img {
-    max-height: none;
+/* 피그마 페이지: 상세페이지를 나누지 않고 길게 보여주기 */
+section.detail>article {
+    width: 860px;
+    margin: 0 auto 150px;
 }
 
-/* 피그마 페이지: 작품별 제목 */
-section.gallery>h3 {
+section.detail h3 {
     text-align: center;
     font-size: 22px;
     padding-bottom: 40px;
     color: var(--point-color);
 }
 
-#figma>ul {
-    padding-bottom: 0;
+section.detail img {
+    height: auto;
 }
 
-#figma>.more-button-wrap {
-    margin: 10px 0 120px;
+section.detail img:hover {
+    transform: none;
 }
