@@ -311,3 +311,11 @@ section.detail .source {
     line-height: 1.6;
     color: #c7c7c7;
 }
+
+/* 작업 참여도 */
+.credit {
+    margin: -34px 0 50px;
+    text-align: center;
+    font-size: 16px;
+    color: #c7c7c7;
+}
