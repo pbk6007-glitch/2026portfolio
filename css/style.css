@@ -1414,7 +1414,7 @@ section.wide>ul>li:only-child {
 .paper {
     position: relative;
     margin-top: 230px;
-    padding-bottom: 120px;
+    padding-bottom: 70px;
 }
 
 /* 창 양끝까지 이어지는 종이 바탕 */
@@ -1426,7 +1426,7 @@ section.wide>ul>li:only-child {
     border-image: linear-gradient(#FDFCF1, #FDFCF1) fill 0 / / 0 100vw;
 }
 
-/* 찢어진 가장자리: 위는 하늘색, 블루, 종이 세 겹이고 아래는 한 겹 */
+/* 찢어진 가장자리: 위는 하늘색, 블루, 종이 세 겹이고 아래는 종이, 블루 두 겹이다 */
 .paper::after {
     content: "";
     position: absolute;
@@ -1438,16 +1438,21 @@ section.wide>ul>li:only-child {
     pointer-events: none;
 }
 
-.paper>section:last-child::after {
+/* 종이 아래의 푸터: 찢어진 끝이 바로 겹쳐 보이도록 단색으로 */
+main:has(>.paper)+footer {
+    position: relative;
+    padding-top: 230px;
+    border-image-source: linear-gradient(var(--footer-color), var(--footer-color));
+}
+
+main:has(>.paper)+footer::before {
     content: "";
     position: absolute;
+    top: -1px;
     left: 0;
-    bottom: -70px;
-    z-index: -1;
     width: 100%;
-    height: 70px;
     border: solid transparent;
-    border-width: 70px 0 0;
-    border-image: url(../images/paper/torn-bottom.svg) 70 0 0 / 70px 0 0 / 0 100vw repeat;
+    border-width: 130px 0 0;
+    border-image: url(../images/paper/torn-bottom.svg) 130 0 0 / 130px 0 0 / 0 100vw repeat;
     pointer-events: none;
 }
