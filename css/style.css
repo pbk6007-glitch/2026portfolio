@@ -6,7 +6,24 @@
 }
 
 :root {
-    --point-color: #e5d180;
+    /* 색 조합: 사이트 색은 여기서 한 번에 바꿉니다 */
+    --midnight: #122C4F;
+    --pearl: #FBF9E4;
+    --noir: #000000;
+    --ocean: #5B88B2;
+    --sky: #A9D2F3; /* 그라디언트와 강조 글자에 쓰는 밝은 블루 */
+
+    /* 색을 쓰는 곳 */
+    --bg-color: var(--midnight);
+    --text-color: var(--pearl);
+    --sub-text-color: rgb(251 249 228 / 0.8);
+    --point-color: var(--ocean);
+    --on-point-color: var(--noir);
+    --footer-color: var(--noir);
+
+    /* 그라디언트와 입자 질감 */
+    --point-gradient: linear-gradient(100deg, var(--ocean), var(--sky));
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .9 0 0 0 0 1 1.6 0 0 0 -.72'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
 }
 
 html {
@@ -38,8 +55,18 @@ button {
 }
 
 body {
-    background-color: #333333;
-    color: #f1f1f1;
+    background-color: var(--bg-color);
+    /* 위에서부터 입자 질감, 맨 위의 밝은 빛, 아래로 반복되는 은은한 빛 */
+    background-image:
+        var(--grain),
+        radial-gradient(48% 62% at 4% 0%, rgb(169 210 243 / 0.75), transparent),
+        radial-gradient(46% 70% at 100% 12%, rgb(91 136 178 / 0.95), transparent),
+        radial-gradient(40% 60% at 60% 0%, rgb(91 136 178 / 0.55), transparent),
+        radial-gradient(42% 26% at 0% 38%, rgb(91 136 178 / 0.5), transparent),
+        radial-gradient(46% 28% at 100% 78%, rgb(91 136 178 / 0.5), transparent);
+    background-size: 240px 240px, 100% 1000px, 100% 1000px, 100% 1000px, 100% 2600px, 100% 2600px;
+    background-repeat: repeat, no-repeat, no-repeat, no-repeat, repeat-y, repeat-y;
+    color: var(--text-color);
     font-family: 'Pretendard';
 }
 
@@ -64,7 +91,7 @@ header>h1>a {
 nav {
     width: 100%;
     height: 60px;
-    background: rgba(255, 255, 255, 0.045);
+    background: rgb(18 44 79 / 0.6);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.12);
@@ -85,10 +112,11 @@ nav>ul {
 
 nav>ul>li>a {
     transition: all 0.2s;
+    padding: 6px 0;
 }
 
 nav>ul>li>a:hover {
-    color: var(--point-color);
+    box-shadow: 0 3px 0 var(--point-color);
 }
 
 .ment {
@@ -101,7 +129,7 @@ nav>ul>li>a:hover {
 }
 
 .ment>strong {
-    color: var(--point-color);
+    color: var(--sky);
     font-size: 30px;
 }
 
@@ -144,7 +172,7 @@ section.portrait .img-wrap {
 
 /* 졸업 작품: 페이지 맨 아래 여유 공간 */
 #nature-breeze {
-    padding-bottom: 200px;
+    padding-bottom: 60px;
 }
 
 section img {
@@ -167,22 +195,22 @@ section img:hover {
 .more-button-wrap>a {
     padding: 12px 40px;
     border-radius: 8px;
-    background-color: var(--point-color);
-    color: #202020;
+    background: var(--point-gradient);
+    color: var(--on-point-color);
     font-size: 14px;
     font-weight: 600;
 }
 
 .more-button-wrap>a:hover {
-    background-color: #a18207;
+    background: var(--text-color);
 }
 
-footer{
-    position: fixed;
-    right: 20px;
-    bottom: 20px;
+/* 화면 양쪽 끝까지 배경에서 검정으로 이어지게 채운다 */
+footer {
+    padding: 220px 0 50px;
+    border-image: linear-gradient(transparent, var(--footer-color) 75%) fill 0 / / 0 100vw;
+    text-align: center;
     font-size: 14px;
-    text-shadow: 0 0 2px #000;
 }
 
 .top-button{
@@ -194,7 +222,7 @@ footer{
 }
 
 .top-button>img{
-    background-color: white;
+    background-color: var(--text-color);
     width: 100%;
     height: 100%;
     padding: 10px;
@@ -202,12 +230,13 @@ footer{
 }
 
 .top-button>img:hover{
-background-color: #c7c7c7;
+    background-color: var(--point-color);
 }
 
 /* 하위 페이지 */
 nav a[aria-current="page"] {
-    color: var(--point-color);
+    font-weight: 700;
+    box-shadow: 0 3px 0 var(--point-color);
 }
 
 /* 작품을 자르지 않고 원래 비율대로 보여주는 목록 */
@@ -267,8 +296,8 @@ section.gallery img {
     height: 50px;
     border: 0;
     border-radius: 50%;
-    background-color: white;
-    color: #202020;
+    background-color: var(--text-color);
+    color: var(--on-point-color);
     font-size: 28px;
     line-height: 1;
 }
@@ -283,7 +312,7 @@ section.detail h3 {
     text-align: center;
     font-size: 22px;
     padding-bottom: 40px;
-    color: var(--point-color);
+    color: var(--sky);
 }
 
 section.detail img {
@@ -309,7 +338,7 @@ section.detail .source {
     text-align: center;
     font-size: 14px;
     line-height: 1.6;
-    color: #c7c7c7;
+    color: var(--sub-text-color);
 }
 
 /* 졸업 작품 소개 */
@@ -318,7 +347,7 @@ section.detail .source {
     text-align: center;
     font-size: 16px;
     line-height: 1.7;
-    color: #c7c7c7;
+    color: var(--sub-text-color);
 }
 
 /* 작업 참여도 진행바 */
@@ -328,33 +357,33 @@ section.detail .source {
     margin: -24px auto 60px;
     font-size: 15px;
     line-height: 1.5;
-    color: #c7c7c7;
+    color: var(--sub-text-color);
 }
 
 .share-title {
     text-align: center;
-    color: white;
+    color: var(--text-color);
 }
 
 .share-title span {
     margin-left: 6px;
     font-size: 14px;
-    color: #c7c7c7;
+    color: var(--sub-text-color);
 }
 
 .share-bar {
     height: 16px;
     margin: 14px 0 12px;
     border-radius: 8px;
-    background-color: #7ea6cc;
+    background: linear-gradient(90deg, var(--sky) 50%, var(--ocean));
     overflow: hidden;
 }
 
 .share-bar span {
     display: block;
     height: 100%;
-    border-right: 2px solid #333;
-    background-color: var(--point-color);
+    border-right: 2px solid var(--bg-color);
+    background-color: var(--pearl);
 }
 
 .share-label {
@@ -362,12 +391,23 @@ section.detail .source {
     justify-content: space-between;
 }
 
-.share-label span:first-child {
-    color: var(--point-color);
+/* 막대와 같은 색의 점으로 구분한다 */
+.share-label span {
+    color: var(--text-color);
 }
 
-.share-label span:last-child {
-    color: #9dc0e2;
+.share-label span::before {
+    content: "";
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background-color: var(--pearl);
+}
+
+.share-label span:last-child::before {
+    background-color: var(--ocean);
 }
 
 /* 영상 아래에 넣을 때 */
@@ -466,7 +506,7 @@ section.detail article .share {
 
 .banner-nature,
 .banner-baseball {
-    color: white;
+    color: var(--text-color);
 }
 
 .banner-nature .banner-text,
@@ -481,7 +521,7 @@ section.detail article .share {
     position: absolute;
     z-index: 0;
     inset: 0;
-    background: linear-gradient(90deg, rgba(20, 20, 20, 0.65), rgba(20, 20, 20, 0.5) 25%, rgba(20, 20, 20, 0.25) 42%, rgba(20, 20, 20, 0) 65%);
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.5) 25%, rgba(0, 0, 0, 0.25) 42%, rgba(0, 0, 0, 0) 65%);
 }
 
 .banner-nature>img {
@@ -503,7 +543,7 @@ section.detail article .share {
 }
 
 .banner-baseball {
-    background-color: #151515;
+    background: var(--grain), radial-gradient(60% 90% at 0% 0%, var(--ocean), transparent), linear-gradient(120deg, var(--midnight), var(--noir));
 }
 
 .banner-baseball .banner-text h2 {
@@ -512,8 +552,8 @@ section.detail article .share {
 
 .banner-nature .banner-text strong,
 .banner-baseball .banner-text strong {
-    background-color: var(--point-color);
-    color: #202020;
+    background: var(--point-gradient);
+    color: var(--on-point-color);
 }
 
 .banner-arrow {
@@ -523,13 +563,13 @@ section.detail article .share {
     height: 48px;
     border: 0;
     border-radius: 50%;
-    background-color: rgba(20, 20, 20, 0.55);
+    background-color: rgba(0, 0, 0, 0.55);
     transform: translateY(-50%);
     transition: all 0.2s;
 }
 
 .banner-arrow:hover {
-    background-color: rgba(20, 20, 20, 0.85);
+    background-color: rgba(0, 0, 0, 0.85);
 }
 
 .banner-prev {
@@ -546,7 +586,7 @@ section.detail article .share {
     width: 11px;
     height: 11px;
     margin: auto;
-    border: solid white;
+    border: solid var(--pearl);
     border-width: 3px 3px 0 0;
     transform: translateX(-2px) rotate(45deg);
 }
@@ -562,7 +602,7 @@ section.detail article .share {
     display: flex;
     padding: 0 8px;
     border-radius: 20px;
-    background-color: rgba(20, 20, 20, 0.55);
+    background-color: rgba(0, 0, 0, 0.55);
     transform: translateX(-50%);
 }
 
@@ -583,17 +623,17 @@ section.detail article .share {
     width: 10px;
     height: 10px;
     border-radius: 5px;
-    background-color: rgba(255, 255, 255, 0.6);
+    background-color: rgb(251 249 228 / 0.6);
     transition: all 0.3s;
 }
 
 .banner-dots>button[aria-current="true"]::before {
     width: 28px;
-    background-color: white;
+    background-color: var(--pearl);
 }
 
 .banner-slider :focus-visible {
-    outline: 3px solid var(--point-color);
+    outline: 3px solid var(--pearl);
     outline-offset: -3px;
 }
 
@@ -631,12 +671,13 @@ section.wide>ul strong {
 }
 
 section.wide>ul a:hover strong {
-    color: var(--point-color);
+    text-decoration: underline 3px var(--point-color);
+    text-underline-offset: 6px;
 }
 
 section.wide>ul span {
     font-size: 15px;
-    color: #c7c7c7;
+    color: var(--sub-text-color);
 }
 
 /* 작품이 하나뿐인 칸은 크게 보여준다 */
