@@ -147,6 +147,10 @@ section.portrait .img-wrap {
     padding-bottom: 200px;
 }
 
+#nature-breeze>ul {
+    justify-content: center;
+}
+
 section img {
     width: 100%;
     height: 100%;
