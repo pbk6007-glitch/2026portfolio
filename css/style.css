@@ -347,6 +347,45 @@ section.detail .video {
     border-radius: 4px;
 }
 
+/* 파일로 열었을 때 영상 대신 보이는 썸네일 (js/script.js) */
+section.detail .video-link {
+    position: relative;
+    overflow: hidden;
+}
+
+.video-link img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-link span {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    padding: 14px 26px;
+    border-radius: 999px;
+    background-color: #122C4F;
+    color: #FBF9E4;
+    font-size: 17px;
+    white-space: nowrap;
+}
+
+.video-link span::before {
+    content: "";
+    display: inline-block;
+    margin-right: 10px;
+    border: solid transparent;
+    border-width: 7px 0 7px 12px;
+    border-left-color: currentColor;
+}
+
+.video-link:hover span,
+.video-link:focus-visible span {
+    background-color: #2A5A8A;
+}
+
 /* 출처 문구 */
 section.detail .source {
     padding-top: 30px;
@@ -624,12 +663,6 @@ section li>em {
     color: var(--text-color);
 }
 
-.share-title span {
-    margin-left: 6px;
-    font-size: 14px;
-    color: var(--sub-text-color);
-}
-
 .share-bar {
     height: 16px;
     margin: 14px 0 12px;
@@ -638,8 +671,10 @@ section li>em {
     overflow: hidden;
 }
 
+/* HTML의 --share 숫자(본인 제작 %)로 막대 길이와 글자를 함께 만든다 */
 .share-bar span {
     display: block;
+    width: calc(var(--share) * 1%);
     height: 100%;
     border-right: 2px solid var(--bg-color);
     background-color: var(--midnight);
@@ -667,6 +702,15 @@ section li>em {
 
 .share-label span:last-child::before {
     background-color: var(--ocean);
+}
+
+.share-label span::after {
+    counter-reset: percent var(--share);
+    content: " " counter(percent) "%";
+}
+
+.share-label span:last-child::after {
+    counter-reset: percent calc(100 - var(--share));
 }
 
 /* 영상 아래에 넣을 때 */
@@ -962,6 +1006,13 @@ section.wide>ul>li:only-child {
 /* 피그마 페이지: 여러 화면을 이어서 보여주기 */
 .screens>img {
     margin-bottom: 20px;
+}
+
+/* 둥근 팝업 화면: 저장할 때 모서리에 남은 어두운 조각을 잘라낸다 */
+.screens img[src*="unove-popup"],
+.screens img[src*="unove-review"],
+.screens img[src*="unove-routine"] {
+    border-radius: 24px;
 }
 
 .screens .screen-pair {

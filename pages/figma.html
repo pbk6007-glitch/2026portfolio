@@ -45,15 +45,6 @@
                     <a href="#bakery">파리바게뜨 메뉴 화면</a>
                     <a href="#shoes">My Shoes 앱</a>
                 </p>
-                <div class="share">
-                    <p class="share-title">작업 참여도 <span>개인 작업 기준</span></p>
-                    <!-- 본인 제작 막대 길이는 아래 width 값으로 바꿉니다. 나머지는 AI 활용 색으로 채워집니다 -->
-                    <div class="share-bar" aria-hidden="true"><span style="width: 70%"></span></div>
-                    <p class="share-label">
-                        <span>본인 제작 약 60~70% 이상</span>
-                        <span>AI 활용</span>
-                    </p>
-                </div>
 
                 <!-- 작품을 추가할 때는 article을 복사해서 아래에 붙여 넣기 -->
                 <article class="screens" id="unove">
@@ -68,14 +59,23 @@
                             <div><dt>도구</dt><dd>Figma</dd></div>
                         </dl>
                     </div>
+                    <!-- 참여도: --share 숫자만 바꾸면 막대와 글자가 함께 바뀝니다 -->
+                    <div class="share" style="--share: 70">
+                        <p class="share-title">작업 참여도</p>
+                        <div class="share-bar" aria-hidden="true"><span></span></div>
+                        <p class="share-label">
+                            <span>본인 제작</span>
+                            <span>AI 활용</span>
+                        </p>
+                    </div>
                     <div class="part">
                         <h4>웹페이지</h4>
                         <p>와이어프레임으로 순서를 먼저 정하고, 브랜드의 분홍과 남색을 입혔습니다. 제품, 루틴, 후기로 가는 버튼을 화면 가운데에 나란히 두었습니다.</p>
                     </div>
-                    <img src="../images/figma/unove-main.jpg" alt="어노브 웹페이지 메인 화면 전체. 배너, 제품 분류, 제품·루틴·후기 바로가기, 브랜드 소개, 지도와 문의, 하단 정보 순서" width="1720" height="4300">
+                    <img src="../images/figma/unove-main.jpg" alt="어노브 웹페이지 메인 화면 전체. 배너, 제품 분류, 제품·루틴·후기 바로가기, 브랜드 소개, 지도와 문의, 하단 정보 순서" width="1720" height="4322">
                     <div class="screen-pair">
-                        <img src="../images/figma/unove-hero-product.jpg" alt="여러 제품을 모아 보여주는 두 번째 배너 화면" width="1000" height="750" loading="lazy">
-                        <img src="../images/figma/unove-hero-model.jpg" alt="제품을 든 모델이 나오는 세 번째 배너 화면" width="1000" height="750" loading="lazy">
+                        <img src="../images/figma/unove-hero-product.jpg" alt="여러 제품을 모아 보여주는 두 번째 배너 화면" width="1000" height="752" loading="lazy">
+                        <img src="../images/figma/unove-hero-model.jpg" alt="제품을 든 모델이 나오는 세 번째 배너 화면" width="1000" height="752" loading="lazy">
                     </div>
                     <img src="../images/figma/unove-popup-product.jpg" alt="제품 한눈에 보기 팝업" width="1600" height="1200" loading="lazy">
                     <div class="part">
@@ -99,7 +99,7 @@
                         <h4>처음 설계한 와이어프레임</h4>
                         <p>색과 사진을 넣기 전에 화면 순서와 크기를 먼저 정한 단계입니다.</p>
                     </div>
-                    <img src="../images/figma/unove-wireframe.jpg" alt="화면 구성을 먼저 잡은 와이어프레임" width="1720" height="2723" loading="lazy">
+                    <img src="../images/figma/unove-wireframe.jpg" alt="화면 구성을 먼저 잡은 와이어프레임" width="1720" height="2732" loading="lazy">
                     <p class="source">개인 포트폴리오용 비공식 작업입니다.<br>제품과 모델 사진의 출처는 어노브 공식 홈페이지와 카카오톡 선물하기이며, 권리는 각 권리자에게 있습니다.<br>화면 속 후기와 수치는 디자인용이며 실제와 다를 수 있습니다.</p>
                 </article>
 
@@ -167,7 +167,7 @@
                         <p>오늘 날씨에 맞는 신발을 추천하고, 가진 신발과 일정을 한곳에서 관리합니다.</p>
                     </div>
                     <div class="shots phones">
-                        <img src="../images/figma/shoes-home.jpg" alt="날씨에 맞는 신발을 추천하는 홈 화면" width="557" height="1226" loading="lazy">
+                        <img src="../images/figma/shoes-home.jpg" alt="날씨에 맞는 신발을 추천하는 홈 화면" width="551" height="1220" loading="lazy">
                         <img src="../images/figma/shoes-library.jpg" alt="가진 신발을 모아 보는 라이브러리 화면" width="720" height="1586" loading="lazy">
                         <img src="../images/figma/shoes-calendar.jpg" alt="날짜별로 신을 신발을 보여 주는 일정 목록 화면" width="720" height="1586" loading="lazy">
                         <img src="../images/figma/shoes-schedule.jpg" alt="일정과 날씨에 맞춰 신발 출고를 예약하는 일정 상세 화면" width="720" height="1586" loading="lazy">
@@ -179,9 +179,9 @@
                         <p>버릴 신발을 고르고, 내용을 확인하면 처분이 끝납니다.</p>
                     </div>
                     <div class="shots phones">
-                        <img src="../images/figma/shoes-discard-1.jpg" alt="처분할 신발을 고르는 화면" width="720" height="1470" loading="lazy">
-                        <img src="../images/figma/shoes-discard-2.jpg" alt="처분할 신발과 판매 글을 확인하는 화면" width="720" height="1694" loading="lazy">
-                        <img src="../images/figma/shoes-discard-3.jpg" alt="처분 완료 화면" width="720" height="1470" loading="lazy">
+                        <img src="../images/figma/shoes-discard-1.jpg" alt="처분할 신발을 고르는 화면" width="714" height="1464" loading="lazy">
+                        <img src="../images/figma/shoes-discard-2.jpg" alt="처분할 신발과 판매 글을 확인하는 화면" width="714" height="1688" loading="lazy">
+                        <img src="../images/figma/shoes-discard-3.jpg" alt="처분 완료 화면" width="714" height="1464" loading="lazy">
                     </div>
                 </article>
             </section>

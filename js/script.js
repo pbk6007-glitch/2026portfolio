@@ -126,3 +126,26 @@ document.querySelectorAll('.email').forEach((link) => {
     link.textContent = address;
     link.href = `mailto:${address}`;
 });
+
+// 영상: 파일을 더블클릭해서 열면(file://) 유튜브가 페이지 안 재생을 막아 오류 153이 뜬다
+// 이때만 영상 자리에 썸네일을 두고, 누르면 유튜브에서 새 창으로 열리게 한다
+if (location.protocol === 'file:') {
+    document.querySelectorAll('iframe.video').forEach((video) => {
+        const link = document.createElement('a');
+        link.className = 'video video-link';
+        link.href = video.src.replace('/embed/', '/watch?v=').replace('?rel=0', '');
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.setAttribute('aria-label', `${video.title} 유튜브에서 보기 (새 창)`);
+
+        const poster = document.createElement('img');
+        poster.src = video.dataset.poster;
+        poster.alt = '';
+
+        const label = document.createElement('span');
+        label.textContent = '유튜브에서 보기';
+
+        link.append(poster, label);
+        video.replaceWith(link);
+    });
+}
