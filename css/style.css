@@ -302,3 +302,12 @@ section.detail .video {
     border: 0;
     border-radius: 4px;
 }
+
+/* 출처 문구 */
+section.detail .source {
+    padding-top: 30px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #c7c7c7;
+}
