@@ -1,3 +1,29 @@
+// 메뉴바: 화면 위로 지나가면 고정하고, 다시 올라오면 제자리로 돌린다
+const header = document.querySelector('header');
+const nav = document.querySelector('nav');
+
+if (header && nav) {
+    let navTop; // 메뉴바의 원래 위치
+
+    const fixNav = () => {
+        nav.classList.toggle('fixed', window.scrollY > navTop);
+    };
+
+    // 고정되면 메뉴바 자리가 비므로, 아래 내용이 튀지 않게 header 높이를 그대로 유지한다
+    const measure = () => {
+        nav.classList.remove('fixed');
+        header.style.minHeight = '';
+        navTop = nav.getBoundingClientRect().top + window.scrollY;
+        header.style.minHeight = `${header.offsetHeight}px`;
+        fixNav();
+    };
+
+    measure();
+    window.addEventListener('scroll', fixNav, { passive: true });
+    window.addEventListener('resize', measure);
+    document.fonts.ready.then(measure); // 글꼴이 바뀌면 높이가 달라진다
+}
+
 // 하위 페이지: 작품을 누르면 크게 보기
 const viewer = document.querySelector('.viewer');
 
