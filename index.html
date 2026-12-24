@@ -168,7 +168,11 @@
                     </li>
                     <li>
                         <div class="img-wrap">
-                            <img src="images/works/jeonju-neon.jpg" alt="한옥 처마 아래 빛나는 전주집 네온 간판 이미지" loading="lazy" style="object-position: 50% 60%">
+                            <picture>
+                                <!-- 움직임 줄이기 설정에서는 멈춘 이미지를 보여준다 -->
+                                <source srcset="images/works/jeonju-neon.jpg" media="(prefers-reduced-motion: reduce)">
+                                <img src="images/works/jeonju-neon.gif" alt="한옥 처마 아래 빛나는 전주집 네온 간판 이미지" loading="lazy" style="object-position: 50% 60%">
+                            </picture>
                         </div>
                         <span>전주집 네온 간판</span>
                     </li>

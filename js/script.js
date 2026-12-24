@@ -11,7 +11,7 @@ if (viewer) {
             if (e.ctrlKey || e.metaKey || e.shiftKey) return;
 
             e.preventDefault();
-            viewerImg.src = link.href;
+            viewerImg.src = link.querySelector('img').currentSrc || link.href;
             viewerImg.alt = link.querySelector('img').alt;
             viewerTitle.textContent = link.nextElementSibling.textContent;
             viewer.showModal();
