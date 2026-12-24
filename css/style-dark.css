@@ -1,0 +1,732 @@
+@charset "utf-8";
+
+@font-face {
+    font-family: "ImperialScript-Regular";
+    src: url(../font/ImperialScript-Regular.ttf);
+}
+
+:root {
+    /* 색 조합: 사이트 색은 여기서 한 번에 바꿉니다 */
+    --midnight: #122C4F;
+    --pearl: #FBF9E4;
+    --noir: #000000;
+    --ocean: #5B88B2;
+    --sky: #A9D2F3; /* 그라디언트와 강조 글자에 쓰는 밝은 블루 */
+
+    /* 색을 쓰는 곳 */
+    --bg-color: var(--midnight);
+    --text-color: var(--pearl);
+    --sub-text-color: rgb(251 249 228 / 0.8);
+    --point-color: var(--ocean);
+    --on-point-color: var(--noir);
+    --footer-color: var(--noir);
+
+    /* 그라디언트와 입자 질감 */
+    --point-gradient: linear-gradient(100deg, var(--ocean), var(--sky));
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .9 0 0 0 0 1 1.6 0 0 0 -.72'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+li {
+    list-style-type: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    vertical-align: top;
+}
+
+button {
+    cursor: pointer;
+}
+
+body {
+    background-color: var(--bg-color);
+    /* 위에서부터 입자 질감, 맨 위의 밝은 빛, 아래로 반복되는 은은한 빛 */
+    background-image:
+        var(--grain),
+        radial-gradient(48% 62% at 4% 0%, rgb(169 210 243 / 0.75), transparent),
+        radial-gradient(46% 70% at 100% 12%, rgb(91 136 178 / 0.95), transparent),
+        radial-gradient(40% 60% at 60% 0%, rgb(91 136 178 / 0.55), transparent),
+        radial-gradient(42% 26% at 0% 38%, rgb(91 136 178 / 0.5), transparent),
+        radial-gradient(46% 28% at 100% 78%, rgb(91 136 178 / 0.5), transparent);
+    background-size: 240px 240px, 100% 1000px, 100% 1000px, 100% 1000px, 100% 2600px, 100% 2600px;
+    background-repeat: repeat, no-repeat, no-repeat, no-repeat, repeat-y, repeat-y;
+    color: var(--text-color);
+    font-family: 'Pretendard';
+}
+
+.container {
+    width: 1530px;
+    margin: auto;
+}
+
+header>h1 {
+    font-family: "ImperialScript-Regular";
+    font-size: 100px;
+    font-weight: 500;
+    text-align: center;
+    padding: 50px 0;
+    letter-spacing: 7px;
+}
+
+header>h1>a {
+    font-family: inherit;
+}
+
+nav {
+    width: 100%;
+    height: 60px;
+    background: rgb(18 44 79 / 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 4px;
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+nav>ul {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    justify-content: space-evenly;
+    align-items: center;
+    font-size: 18px;
+}
+
+nav>ul>li>a {
+    transition: all 0.2s;
+    padding: 6px 0;
+}
+
+nav>ul>li>a:hover {
+    box-shadow: 0 3px 0 var(--point-color);
+}
+
+.ment {
+    text-align: center;
+    margin: 70px 0;
+    font-size: 28px;
+    line-height: 1.5;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.ment>strong {
+    color: var(--sky);
+    font-size: 30px;
+}
+
+section {}
+
+section>h2 {
+    text-align: center;
+    font-size: 26px;
+    padding: 100px 0 50px;
+}
+
+section>ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px 10px;
+}
+
+section>ul>li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 375px;
+    gap: 12px;
+}
+
+section .img-wrap {
+    overflow: hidden;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 4px;
+}
+
+section.poster .img-wrap {
+    aspect-ratio: 5 / 7;
+}
+
+section.portrait .img-wrap {
+    aspect-ratio: 2 / 3;
+}
+
+/* 졸업 작품: 페이지 맨 아래 여유 공간 */
+#nature-breeze {
+    padding-bottom: 60px;
+}
+
+section img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+
+section img:hover {
+    transform: scale(1.03);
+}
+
+.more-button-wrap {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.more-button-wrap>a {
+    padding: 12px 40px;
+    border-radius: 8px;
+    background: var(--point-gradient);
+    color: var(--on-point-color);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.more-button-wrap>a:hover {
+    background: var(--text-color);
+}
+
+/* 화면 양쪽 끝까지 배경에서 검정으로 이어지게 채운다 */
+footer {
+    padding: 220px 0 50px;
+    border-image: linear-gradient(transparent, var(--footer-color) 75%) fill 0 / / 0 100vw;
+    text-align: center;
+    font-size: 14px;
+}
+
+.top-button{
+    position: fixed;
+    bottom: 50px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+}
+
+.top-button>img{
+    background-color: var(--text-color);
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+    border-radius: 50%;
+}
+
+.top-button>img:hover{
+    background-color: var(--point-color);
+}
+
+/* 하위 페이지 */
+nav a[aria-current="page"] {
+    font-weight: 700;
+    box-shadow: 0 3px 0 var(--point-color);
+}
+
+/* 작품을 자르지 않고 원래 비율대로 보여주는 목록 */
+section.gallery>ul {
+    display: block;
+    columns: 4;
+    column-gap: 10px;
+    padding-bottom: 100px;
+}
+
+section.gallery>ul>li {
+    width: 100%;
+    break-inside: avoid;
+    padding-bottom: 40px;
+}
+
+section.gallery .img-wrap {
+    display: block;
+    aspect-ratio: auto;
+    cursor: zoom-in;
+}
+
+section.gallery img {
+    height: auto;
+}
+
+/* 작품 크게 보기 */
+.viewer {
+    margin: auto;
+    border: 0;
+    max-width: 100vw;
+    max-height: 100vh;
+    background: none;
+    color: inherit;
+    text-align: center;
+}
+
+.viewer::backdrop {
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.viewer>img {
+    max-width: 90vw;
+    max-height: 85vh;
+    border-radius: 4px;
+}
+
+.viewer>p {
+    padding: 12px 0;
+}
+
+.viewer-close {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--text-color);
+    color: var(--on-point-color);
+    font-size: 28px;
+    line-height: 1;
+}
+
+/* 피그마 페이지: 상세페이지를 나누지 않고 길게 보여주기 */
+section.detail>article {
+    width: 860px;
+    margin: 0 auto 150px;
+}
+
+section.detail h3 {
+    text-align: center;
+    font-size: 22px;
+    padding-bottom: 40px;
+    color: var(--sky);
+}
+
+section.detail img {
+    height: auto;
+}
+
+section.detail img:hover {
+    transform: none;
+}
+
+/* 유튜브 영상 */
+section.detail .video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 4px;
+}
+
+/* 출처 문구 */
+section.detail .source {
+    padding-top: 30px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--sub-text-color);
+}
+
+/* 졸업 작품 소개 */
+.credit {
+    margin: -34px 0 50px;
+    text-align: center;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--sub-text-color);
+}
+
+/* 작업 참여도 진행바 */
+.share {
+    width: 860px;
+    max-width: 100%;
+    margin: -24px auto 60px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--sub-text-color);
+}
+
+.share-title {
+    text-align: center;
+    color: var(--text-color);
+}
+
+.share-title span {
+    margin-left: 6px;
+    font-size: 14px;
+    color: var(--sub-text-color);
+}
+
+.share-bar {
+    height: 16px;
+    margin: 14px 0 12px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, var(--sky) 50%, var(--ocean));
+    overflow: hidden;
+}
+
+.share-bar span {
+    display: block;
+    height: 100%;
+    border-right: 2px solid var(--bg-color);
+    background-color: var(--pearl);
+}
+
+.share-label {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* 막대와 같은 색의 점으로 구분한다 */
+.share-label span {
+    color: var(--text-color);
+}
+
+.share-label span::before {
+    content: "";
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background-color: var(--pearl);
+}
+
+.share-label span:last-child::before {
+    background-color: var(--ocean);
+}
+
+/* 영상 아래에 넣을 때 */
+section.detail article .share {
+    margin: 36px auto 0;
+}
+
+/* 메인 배너 */
+.banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 720px;
+    margin-top: 30px;
+    padding: 0 30px 0 80px;
+    border-radius: 4px;
+    background-color: #f7a6e9;
+    color: #111;
+    overflow: hidden;
+}
+
+.banner>img {
+    width: 860px;
+    transition: all 0.6s;
+}
+
+.banner:hover>img {
+    transform: scale(1.02);
+}
+
+.banner-text h2 {
+    margin: 32px 0 28px;
+    font-size: 58px;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.banner-text p {
+    margin-bottom: 14px;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.banner-text span {
+    display: block;
+    font-size: 17px;
+}
+
+.banner-text .banner-tag {
+    display: inline-block;
+    padding: 9px 16px;
+    border: 1px solid #111;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.banner-text strong {
+    display: inline-block;
+    margin-top: 44px;
+    padding: 16px 44px;
+    border-radius: 8px;
+    background-color: #111;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* 배너 넘기기 */
+.banner-slider {
+    position: relative;
+    margin-top: 30px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.banner-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.banner-track::-webkit-scrollbar {
+    display: none;
+}
+
+.banner-track>.banner {
+    position: relative;
+    flex: 0 0 100%;
+    margin-top: 0;
+    border-radius: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+.banner-nature,
+.banner-baseball {
+    color: var(--text-color);
+}
+
+.banner-nature .banner-text,
+.banner-nature::after {
+    position: relative;
+    z-index: 1;
+}
+
+/* 글자가 잘 보이도록 왼쪽을 어둡게 */
+.banner-nature::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.5) 25%, rgba(0, 0, 0, 0.25) 42%, rgba(0, 0, 0, 0) 65%);
+}
+
+.banner-nature>img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.banner-nature h2>img {
+    width: 540px;
+}
+
+.banner-nature .banner-text p {
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.banner-baseball {
+    background: var(--grain), radial-gradient(60% 90% at 0% 0%, var(--ocean), transparent), linear-gradient(120deg, var(--midnight), var(--noir));
+}
+
+.banner-baseball .banner-text h2 {
+    font-size: 50px;
+}
+
+.banner-nature .banner-text strong,
+.banner-baseball .banner-text strong {
+    background: var(--point-gradient);
+    color: var(--on-point-color);
+}
+
+.banner-arrow {
+    position: absolute;
+    top: 50%;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.55);
+    transform: translateY(-50%);
+    transition: all 0.2s;
+}
+
+.banner-arrow:hover {
+    background-color: rgba(0, 0, 0, 0.85);
+}
+
+.banner-prev {
+    left: 16px;
+}
+
+.banner-next {
+    right: 16px;
+}
+
+.banner-arrow::before {
+    content: "";
+    display: block;
+    width: 11px;
+    height: 11px;
+    margin: auto;
+    border: solid var(--pearl);
+    border-width: 3px 3px 0 0;
+    transform: translateX(-2px) rotate(45deg);
+}
+
+.banner-prev::before {
+    transform: translateX(2px) rotate(-135deg);
+}
+
+.banner-dots {
+    position: absolute;
+    left: 50%;
+    bottom: 20px;
+    display: flex;
+    padding: 0 8px;
+    border-radius: 20px;
+    background-color: rgba(0, 0, 0, 0.55);
+    transform: translateX(-50%);
+}
+
+.banner-arrow[hidden],
+.banner-dots[hidden] {
+    display: none;
+}
+
+.banner-dots>button {
+    padding: 11px 7px;
+    border: 0;
+    background: none;
+}
+
+.banner-dots>button::before {
+    content: "";
+    display: block;
+    width: 10px;
+    height: 10px;
+    border-radius: 5px;
+    background-color: rgb(251 249 228 / 0.6);
+    transition: all 0.3s;
+}
+
+.banner-dots>button[aria-current="true"]::before {
+    width: 28px;
+    background-color: var(--pearl);
+}
+
+.banner-slider :focus-visible {
+    outline: 3px solid var(--pearl);
+    outline-offset: -3px;
+}
+
+/* 대표 작품 */
+#featured>h2 {
+    padding-top: 40px;
+}
+
+/* 메인: 가로로 넓은 작품 칸 */
+section.wide>ul {
+    justify-content: center;
+    gap: 50px 15px;
+}
+
+section.wide>ul>li {
+    width: 500px;
+}
+
+section.wide>ul a {
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+section.wide .img-wrap {
+    aspect-ratio: 16 / 9;
+}
+
+section.wide>ul strong {
+    display: block;
+    margin: 20px 0 10px;
+    font-size: 20px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+section.wide>ul a:hover strong {
+    text-decoration: underline 3px var(--point-color);
+    text-underline-offset: 6px;
+}
+
+section.wide>ul span {
+    font-size: 15px;
+    color: var(--sub-text-color);
+}
+
+/* 작품이 하나뿐인 칸은 크게 보여준다 */
+section.wide>ul>li:only-child {
+    width: 860px;
+}
+
+/* 피그마 페이지: 여러 화면을 이어서 보여주기 */
+.screens>img {
+    margin-bottom: 20px;
+}
+
+.screens .screen-pair {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.screens .screen-pair img {
+    width: 420px;
+}
+
+.screens h4 {
+    padding: 60px 0 24px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+/* 웹 페이지: 가로 1280px 화면을 작품 칸 폭(860px)에 맞춰 줄여서 보여준다 */
+.web-desc {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.web-frame {
+    --scale: calc(860 / 1280);
+    width: 860px;
+    height: calc(var(--h) * var(--scale) * 1px);
+    overflow: hidden;
+    border-radius: 4px;
+    background-color: #fff;
+}
+
+.web-frame>iframe {
+    display: block;
+    width: 1280px;
+    height: calc(var(--h) * 1px);
+    border: 0;
+    transform: scale(var(--scale));
+    transform-origin: 0 0;
+}

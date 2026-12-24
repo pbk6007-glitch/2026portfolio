@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="kr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>입체지도 Perspective Map</title>
+
+    <!-- 구글 웹 폰트 Noto Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <style>
+
+@font-face {
+    font-family: 'Paperozi';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-1Thin.woff2') format('woff2');
+    font-weight: 100;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Paperozi';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-2ExtraLight.woff2') format('woff2');
+    font-weight: 200;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Paperozi';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-3Light.woff2') format('woff2');
+    font-weight: 300;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Paperozi';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Paperozi';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-5Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Paperozi';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Paperozi';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Paperozi';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2') format('woff2');
+    font-weight: 800;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Paperozi';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-9Black.woff2') format('woff2');
+    font-weight: 900;
+    font-display: swap;
+}
+
+        *{/* 모든 요소 공통 스타일 */
+            font-family: 'NanumSquareNeo'; 
+            box-sizing: border-box; /* 크기의 기준을 테두리 선까지로 정하기 */
+            margin: 0; /* 모든 여백 제거 */
+        }
+
+        #header {
+            background: linear-gradient(to bottom, rgb(92, 127, 255), rgb(151, 198, 255), rgb(186, 255, 238));
+            padding: 1em;
+        }
+
+        #title {
+            color: white;
+            font-family: 'Paperozi';
+            font-size: 40px;
+            font-weight: 500;
+            font-style: normal;
+            text-align: center; /* 텍스트 중앙 정렬 */
+        }
+
+        #box {      /* 지도 이미지용 박스 */
+            /* border: 1px solid #000; ⬅⬅ 위치 정하기 위한 가이드 박스임, 완성 후 주석처리 해놓은 것임*/ 
+            width: 300%; max-width: 1200px;
+            margin: auto;
+            margin-top: 40px; /* 지도 이미지 박스 바로 위 여백 40px 줌 */
+
+            position: relative; /* 여기에 위치 만들기 */
+        }
+
+        #shadow, #map {     /* 박스 안의 이미지들 */
+            width: 100%;
+            transition: 0.3s ease-out;
+        }
+
+        #map {  /* 박스 이미지들 */
+            position: absolute;
+            top: 0; left: 0;
+        }
+
+        /* box에 닿으면, 지도를 위로 이동하기 */
+        #box:hover > #map {
+            transform: translateY(-30px)
+        }
+
+        /* box에 닿으면, 그림자를 연하게 */
+        #box:hover > #shadow {
+            opacity: 0.5;   /* 0.5 = opacity 50%라는 의미임 */
+        }
+
+
+
+    </style>
+</head>
+<body>
+    
+    <header id="header">
+
+        <h1 id="title">입체지도.Perspective Map</h1>
+
+        <div id="box">
+            <img src="images/3d_map_shadow.png" alt="그림자 이미지" id="shadow">
+            <img src="images/3d_map.png" alt="지도 이미지" id="map">
+        </div>
+
+
+    </header>
+</body>
+</html>

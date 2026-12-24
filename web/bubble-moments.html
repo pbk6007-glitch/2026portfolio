@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dongle&display=swap" rel="stylesheet">
+
+    <!-- 네이버 웹 폰트 (나눔스퀘어 네오) -->
+    <link href="https://hangeul.pstatic.net/hangeul_static/css/nanum-square-neo.css" rel="stylesheet">
+
+    <style>
+
+        /* 헤더 영역 --------------- */
+        #header {
+            position: relative;
+        }
+        
+        #headerImage {    /*헤더 이미지*/
+            width: 100%;  display: block;
+        }
+        
+        #headerBox {
+            position: absolute;
+            top: 50%; left: 50%;      /*좌측상단을 중앙에 맞추기*/
+            transform: translate(-50%,-50%);     /*자신의 50% 폭 만큼 이동해서 가운데로 맞추기*/
+            
+            text-align: center;
+            width: 100%;
+        
+            color: #fff;
+            text-shadow: 0 0 5px rgba(0,0,0,0.5);
+        }
+        
+        #title1 {     /*큰 제목*/
+            font-size: 4em;
+            animation: title 1s ease-out both;
+        }
+        
+        #title2 {     /*작은 제목*/
+            font-size: 1.2em;
+            margin-top: 0.5em;
+            animation: title 1s 0.2s ease-out both;
+        }
+        
+        /* 타이틀용 애니메이션 */
+        @keyframes title {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        /* 좌우 버튼 공통 */
+        .slideButton {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+        
+            color: #fff;
+            font-size: 3em;
+            opacity: 0.2;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .slideButton:hover {
+            animation: slideButton 1s linear infinite both;
+        }
+        
+        @keyframes slideButton {
+            0% { opacity: 0.2; }
+            50% { opacity: 0.8; }
+            100% { opacity: 0.2; }
+        }
+        
+        .slideLeft { left: 20px; }
+        .slideRight { right: 20px; }
+        
+        
+        
+        /* 화면 폭 600px 이하일 때, 헤더 이미지 확대하고 문자 크기 줄이기 */
+        @media screen and (max-width: 600px) {
+            #headerImage {
+                width: 200%;
+                transform: translateX(-25%);
+            }
+        
+            body {
+                overflow-x: hidden;     /*화면 좌우 벗어난 영역 숨기기*/
+            }
+        
+            #title1 { font-size: 2em;}
+            #title2 { font-size: 1em;}
+        }
+        
+        .box {
+            position: absolute;
+            /* border: 1px solid #000; */
+        }
+
+        /* 비눗방울 위치 및 크기
+        박스 애니메이션 */
+        .box1 {
+            top: 10%; left: 70%; width: 10%;
+            animation: box .5s cubic-bezier(0, 0, 0.25, 1.55) both;
+        } 
+
+        .box2 {
+            top: 30%; left: 50%; width: 20%;
+            animation: box .5s .2s cubic-bezier(0, 0, 0.25, 1.55) both;
+        }
+
+        .box3 {
+            top: 70%; left: 30%; width: 15%;
+            animation: box .5s .4s cubic-bezier(0, 0, 0.25, 1.55) both;
+        }
+        
+        .box4 {
+            top: 20%; left: 10%; width: 10%;
+            animation: box .5s cubic-bezier(0, 0, 0.25, 1.55) both;
+        } 
+
+        .box5 {
+            top: 15%; left: 40%; width: 8%;
+            animation: box .5s .8s cubic-bezier(0, 0, 0.25, 1.55) both;
+        } 
+
+        .box6 {
+            top: 40%; left: 20%; width: 12%;
+            animation: box .5s .10s cubic-bezier(0, 0, 0.25, 1.55) both;
+        }
+
+        .box7 {
+            top: 10%; left: 90%; width: 18%;
+            animation: box .5s .12s cubic-bezier(0, 0, 0.25, 1.55) both;
+        }
+        
+        .box8 {
+            top: 5%; left: 90%; width: 6%;
+            animation: box .5s .14s cubic-bezier(0, 0, 0.25, 1.55) both;
+        } 
+
+        .bubble {width: 100%; display: block;}
+
+        /* 비눗방울⬇⬆⬇⬆ 애니메이션 적용 (6s 움직이는 시간 + 1s 모두가 다 등장한 후 움직이는 시간)*/
+        .box1 > .bubble { animation: bubble 6s 1s linear infinite; }
+        .box2 > .bubble { animation: bubble 3s 1s linear infinite; }
+        .box3 > .bubble { animation: bubble 6s 1s linear infinite; }
+        .box4 > .bubble { animation: bubble 3s 1s linear infinite; }
+        .box5 > .bubble { animation: bubble 6s 1s linear infinite; }
+        .box6 > .bubble { animation: bubble 3s 1s linear infinite; }
+        .box7 > .bubble { animation: bubble 6s 1s linear infinite; }
+        .box8 > .bubble { animation: bubble 3s 1s linear infinite; }
+
+        /* 이미지 박스용 애니메이션 */
+        @keyframes box {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+        /* 비눗방울 이미지용 애니메이션 */
+        @keyframes bubble {
+            from { transform: translateY(0);}
+            50% { transform: translateY(100%);}
+            to { transform: translateX(0);}
+        }
+        
+        
+
+
+    </style>
+</head>
+
+    <header id="header">         <!-- 헤더 영역 -->
+    
+        <img src="images/back_Image01.jpg" alt="헤더 이미지" id="headerImage">
+    
+        <div id="headerBox">
+            <h1 id="title1">Bubble Moments</h1>
+            <p id="title2">Small, sparkling moments of joy.</p>
+        </div>
+
+    
+        <!-- 좌우 버튼 아이콘 -->
+        <i class="fa-solid fa-circle-chevron-left slideButton slideLeft"></i>
+        <i class="fa-solid fa-circle-chevron-right slideButton slideRight"></i>
+
+
+        <!-- 비눗방울 -->
+        <div class="box box1">
+            <img src="images/bubble.png" alt="비눗방울" class="bubble">
+        </div>
+        <div class="box box2">
+            <img src="images/bubble.png" alt="비눗방울" class="bubble">
+        </div>
+        <div class="box box3">
+            <img src="images/bubble.png" alt="비눗방울" class="bubble">
+        </div>
+        <div class="box box4">
+            <img src="images/bubble.png" alt="비눗방울" class="bubble">
+        </div>
+        <div class="box box5">
+            <img src="images/bubble.png" alt="비눗방울" class="bubble">
+        </div>
+        <div class="box box6">
+            <img src="images/bubble.png" alt="비눗방울" class="bubble">
+        </div>
+        <div class="box box7">
+            <img src="images/bubble.png" alt="비눗방울" class="bubble">
+        </div>
+        <div class="box box8">
+            <img src="images/bubble.png" alt="비눗방울" class="bubble">
+        </div>
+    
+    </header>
+
+<body>
+    
+</body>
+</html>

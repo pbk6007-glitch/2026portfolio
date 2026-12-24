@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../css/style.css">
     <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
     <script src="../js/script.js" defer></script>
+    <script src="../js/weather.js" defer></script>
     <title>illustrator | Portfolio</title>
 </head>
 
@@ -21,14 +22,15 @@
 
             <nav>
                 <ul>
-                    <li><a href="illustrator.html" aria-current="page">illustrator 일러스트레이터</a></li>
-                    <li><a href="photoshop.html">Photoshop 포토샵</a></li>
-                    <li><a href="figma.html">Figma 피그마</a></li>
-                    <li><a href="web.html">Web 웹</a></li>
-                    <li><a href="premiere-pro.html">Premiere Pro 프리미어프로</a></li>
-                    <li><a href="after-effects.html">After Effects 애프터이펙트</a></li>
                     <li><a href="oliveyoung.html">올리브영 현대카드 Plus</a></li>
                     <li><a href="../index.html#nature-breeze">Graduation 졸업 작품</a></li>
+                    <li><a href="figma.html">Figma 피그마</a></li>
+                    <li><a href="premiere-pro.html">Premiere Pro 프리미어프로</a></li>
+                    <li><a href="after-effects.html">After Effects 애프터이펙트</a></li>
+                    <li><a href="web.html">Web 웹</a></li>
+                    <li><a href="illustrator.html" aria-current="page">illustrator 일러스트레이터</a></li>
+                    <li><a href="photoshop.html">Photoshop 포토샵</a></li>
+                    <li><a href="../index.html#about">About 소개</a></li>
                 </ul>
             </nav>
         </header>
@@ -36,13 +38,12 @@
         <main>
             <section id="illustrator" class="gallery">
                 <h2>illustrator</h2>
-                <div class="share">
+                <!-- 참여도: --share 숫자만 바꾸면 막대와 글자가 함께 바뀝니다 -->
+                <div class="share" style="--share: 100">
                     <p class="share-title">작업 참여도</p>
-                    <!-- 본인 제작 막대 길이는 아래 width 값으로 바꿉니다. 나머지는 AI 활용 색으로 채워집니다 -->
-                    <div class="share-bar" aria-hidden="true"><span style="width: 95%"></span></div>
+                    <div class="share-bar" aria-hidden="true"><span></span></div>
                     <p class="share-label">
-                        <span>거의 모두 본인 제작</span>
-                        <span>AI 활용</span>
+                        <span>본인 제작</span>
                     </p>
                 </div>
 
@@ -52,48 +53,21 @@
                             <img src="../images/works/pizza-banner.jpg" alt="파란 배경에 피자 두 판과 반값 문구를 넣은 세로 배너" width="799" height="1600" loading="lazy">
                         </a>
                         <span>피자 반값 프로모션 배너</span>
-                    </li>
-                    <li>
-                        <a href="../images/works/holiday-card-set.jpg" class="img-wrap">
-                            <img src="../images/works/holiday-card-set.jpg" alt="손그림 일러스트로 만든 밸런타인데이 카드 두 장과 크리스마스 카드 두 장" width="1600" height="696" loading="lazy">
-                        </a>
-                        <span>밸런타인데이·크리스마스 카드</span>
-                    </li>
-                    <li>
-                        <a href="../images/works/nature-magazine.jpg" class="img-wrap">
-                            <img src="../images/works/nature-magazine.jpg" alt="꽃잎 모양 안에 꽃 사진을 넣은 NATURE 매거진 표지" width="507" height="710" loading="lazy">
-                        </a>
-                        <span>NATURE 매거진 표지</span>
+                        <em>모작</em>
                     </li>
                     <li>
                         <a href="../images/works/map-3d.jpg" class="img-wrap">
                             <img src="../images/works/map-3d.jpg" alt="건물과 도로, 위치 핀을 입체로 표현한 지도 일러스트" width="1600" height="715" loading="lazy">
                         </a>
                         <span>3D 지도</span>
-                    </li>
-                    <li>
-                        <a href="../images/works/animal-sticker.jpg" class="img-wrap">
-                            <img src="../images/works/animal-sticker.jpg" alt="너구리, 토끼, 사슴, 곰, 닭, 코알라 얼굴 스티커 여섯 개" width="1390" height="1017" loading="lazy">
-                        </a>
-                        <span>동물 스티커</span>
+                        <em>모작</em>
                     </li>
                     <li>
                         <a href="../images/Like Jannie 앨범 화보 꾸미기.jpg" class="img-wrap">
                             <img src="../images/Like Jannie 앨범 화보 꾸미기.jpg" alt="Like Jannie 앨범 화보를 꾸민 그래픽" width="1081" height="1221" loading="lazy">
                         </a>
                         <span>Like Jannie 앨범 화보 꾸미기</span>
-                    </li>
-                    <li>
-                        <a href="../images/works/juice-package-set.jpg" class="img-wrap">
-                            <img src="../images/works/juice-package-set.jpg" alt="레몬 주스 종이팩과 오렌지 주스 캔 패키지 디자인" width="1600" height="1491" loading="lazy">
-                        </a>
-                        <span>레몬·오렌지 주스 패키지</span>
-                    </li>
-                    <li>
-                        <a href="../images/works/taekwondo-poster.jpg" class="img-wrap">
-                            <img src="../images/works/taekwondo-poster.jpg" alt="노랑, 파랑, 초록 픽토그램으로 표현한 태권도 대회 포스터" width="997" height="1600" loading="lazy">
-                        </a>
-                        <span>태권도 대회 포스터</span>
+                        <em>타이포그래피</em>
                     </li>
                     <li>
                         <a href="../images/works/gift-day.jpg" class="img-wrap">
@@ -102,20 +76,14 @@
                         <span>선물한 DAY 이벤트 배너</span>
                     </li>
                     <li>
-                        <a href="../images/works/birthday-party.jpg" class="img-wrap">
-                            <img src="../images/works/birthday-party.jpg" alt="빨간 배경에 케이크와 손글씨풍 제목을 넣은 창립 21주년 광고" width="802" height="1600" loading="lazy">
+                        <a href="../images/works/car-typography.jpg" class="img-wrap">
+                            <img src="../images/works/car-typography.jpg" alt="자동차 앞모습 절반을 영문 글자로 채운 그래픽" width="1135" height="889" loading="lazy">
                         </a>
-                        <span>한달내내 생일파티 광고</span>
-                    </li>
-                    <li>
-                        <a href="../images/works/dog-walk.jpg" class="img-wrap">
-                            <img src="../images/works/dog-walk.jpg" alt="모자를 쓴 소년이 강아지와 산책하는 일러스트" width="1600" height="1600" loading="lazy">
-                        </a>
-                        <span>강아지 산책시키는 소년</span>
+                        <span>자동차 타이포그래피</span>
                     </li>
                     <li>
                         <a href="../images/works/food-sale.jpg" class="img-wrap">
-                            <img src="../images/works/food-sale.jpg" alt="보라색 배경의 인기먹거리 최저가 도전 할인 광고물" width="824" height="1400" loading="lazy">
+                            <img src="../images/works/food-sale.jpg" alt="보라색 배경의 인기먹거리 최저가 도전 할인 광고물" width="822" height="1400" loading="lazy">
                         </a>
                         <span>인기먹거리 최저가 광고</span>
                     </li>
@@ -124,42 +92,7 @@
                             <img src="../images/works/pizza-ad.jpg" alt="빨간 배경에 피자 사진과 반값대란 문구를 넣은 가로 배너" width="1047" height="308" loading="lazy">
                         </a>
                         <span>피자 반값 대란 배너</span>
-                    </li>
-                    <li>
-                        <a href="../images/works/cafe-label.jpg" class="img-wrap">
-                            <img src="../images/works/cafe-label.jpg" alt="어두운 배경에 놓인 커피 라벨 세 가지" width="1505" height="1600" loading="lazy">
-                        </a>
-                        <span>카페 라벨</span>
-                    </li>
-                    <li>
-                        <a href="../images/works/car-typography.jpg" class="img-wrap">
-                            <img src="../images/works/car-typography.jpg" alt="자동차 앞모습 절반을 영문 글자로 채운 그래픽" width="1135" height="889" loading="lazy">
-                        </a>
-                        <span>자동차 타이포그래피</span>
-                    </li>
-                    <li>
-                        <a href="../images/works/bear-blend.jpg" class="img-wrap">
-                            <img src="../images/works/bear-blend.jpg" alt="공 위에 서서 손을 든 곰돌이와 원형 선 그래픽" width="987" height="1600" loading="lazy">
-                        </a>
-                        <span>곰돌이 일러스트</span>
-                    </li>
-                    <li>
-                        <a href="../images/works/christmas-postcard.jpg" class="img-wrap">
-                            <img src="../images/works/christmas-postcard.jpg" alt="별을 이어 트리 모양을 만든 빨간색 크리스마스 엽서" width="446" height="620" loading="lazy">
-                        </a>
-                        <span>Merry Christmas 엽서</span>
-                    </li>
-                    <li>
-                        <a href="../images/works/infographic.jpg" class="img-wrap">
-                            <img src="../images/works/infographic.jpg" alt="시작부터 목표까지 여섯 단계를 구불구불한 길로 표현한 인포그래픽" width="1123" height="1600" loading="lazy">
-                        </a>
-                        <span>인포그래픽</span>
-                    </li>
-                    <li>
-                        <a href="../images/works/half-price-day.jpg" class="img-wrap">
-                            <img src="../images/works/half-price-day.jpg" alt="회색 배경에 반값데이 글자를 크게 넣은 할인 배너" width="1600" height="1016" loading="lazy">
-                        </a>
-                        <span>반값데이 배너</span>
+                        <em>모작</em>
                     </li>
                     <li>
                         <a href="../images/works/portrait-text.jpg" class="img-wrap">
@@ -175,6 +108,8 @@
                     </li>
                 </ul>
             </section>
+
+            <a href="photoshop.html" class="next-work"><span>다음 작업</span><strong>포토샵 작품</strong></a>
         </main>
 
         <dialog class="viewer" aria-label="작품 크게 보기">

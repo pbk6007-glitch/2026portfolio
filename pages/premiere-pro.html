@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../css/style.css">
     <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
     <script src="../js/script.js" defer></script>
+    <script src="../js/weather.js" defer></script>
     <title>Premiere Pro | Portfolio</title>
 </head>
 
@@ -21,14 +22,15 @@
 
             <nav>
                 <ul>
-                    <li><a href="illustrator.html">illustrator 일러스트레이터</a></li>
-                    <li><a href="photoshop.html">Photoshop 포토샵</a></li>
-                    <li><a href="figma.html">Figma 피그마</a></li>
-                    <li><a href="web.html">Web 웹</a></li>
-                    <li><a href="premiere-pro.html" aria-current="page">Premiere Pro 프리미어프로</a></li>
-                    <li><a href="after-effects.html">After Effects 애프터이펙트</a></li>
                     <li><a href="oliveyoung.html">올리브영 현대카드 Plus</a></li>
                     <li><a href="../index.html#nature-breeze">Graduation 졸업 작품</a></li>
+                    <li><a href="figma.html">Figma 피그마</a></li>
+                    <li><a href="premiere-pro.html" aria-current="page">Premiere Pro 프리미어프로</a></li>
+                    <li><a href="after-effects.html">After Effects 애프터이펙트</a></li>
+                    <li><a href="web.html">Web 웹</a></li>
+                    <li><a href="illustrator.html">illustrator 일러스트레이터</a></li>
+                    <li><a href="photoshop.html">Photoshop 포토샵</a></li>
+                    <li><a href="../index.html#about">About 소개</a></li>
                 </ul>
             </nav>
         </header>
@@ -40,19 +42,37 @@
                 <!-- 영상 하나가 article 하나입니다. 영상을 추가하거나 다른 페이지로 옮길 때는 article 전체를 복사하세요. -->
                 <article>
                     <h3>프로야구는 왜 이렇게 뜨거워졌을까</h3>
-                    <iframe class="video" src="https://www.youtube.com/embed/AwQYW7ooG5w?rel=0" title="프로야구는 왜 이렇게 뜨거워졌을까 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                    <div class="share">
+                    <div class="info">
+                        <div>
+                            <p>좋아하는 야구를 주제로 만든 영상입니다. 자료를 찾아 대본을 쓰고, AI 음성을 입혀 프리미어프로로 편집했습니다. 야구장을 찾는 사람이 늘어난 이유는 세 가지로 정리했습니다.</p>
+                            <ul>
+                                <li>경기장을 찾게 만드는 하이라이트 영상</li>
+                                <li>나들이 장소가 된 야구장</li>
+                                <li>유니폼까지 사고 싶게 만드는 스타 선수</li>
+                            </ul>
+                        </div>
+                        <dl>
+                            <div><dt>구분</dt><dd>개인 작업</dd></div>
+                            <div><dt>맡은 일</dt><dd>영상 기획, 대본, 편집</dd></div>
+                            <div><dt>도구</dt><dd>Premiere Pro, ElevenLabs, Vrew, ChatGPT, Claude</dd></div>
+                            <div><dt>AI 활용</dt><dd>그래픽·모션 소스(Claude), 음성 더빙(ElevenLabs), 일부 이미지 생성</dd></div>
+                        </dl>
+                    </div>
+                    <iframe class="video" data-poster="../images/main/featured-baseball.jpg" src="https://www.youtube.com/embed/AwQYW7ooG5w?rel=0" title="프로야구는 왜 이렇게 뜨거워졌을까 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    <!-- 참여도: --share 숫자만 바꾸면 막대와 글자가 함께 바뀝니다 -->
+                    <div class="share" style="--share: 70">
                         <p class="share-title">작업 참여도</p>
-                        <!-- 본인 제작 막대 길이는 아래 width 값으로 바꿉니다. 나머지는 AI 활용 색으로 채워집니다 -->
-                        <div class="share-bar" aria-hidden="true"><span style="width: 70%"></span></div>
+                        <div class="share-bar" aria-hidden="true"><span></span></div>
                         <p class="share-label">
-                            <span>본인 제작 약 60~70% 이상</span>
+                            <span>본인 제작</span>
                             <span>AI 활용</span>
                         </p>
                     </div>
-                    <p class="source">AI 활용: 그래픽·모션 소스(Claude), 음성 더빙(ElevenLabs), 일부 이미지 생성<br>경기 영상 출처: TVING · KBO</p>
+                    <p class="source">경기 영상 출처: TVING · KBO</p>
                 </article>
             </section>
+
+            <a href="after-effects.html" class="next-work"><span>다음 작업</span><strong>올리브영 현대카드 Plus 광고 영상</strong></a>
         </main>
 
         <footer>

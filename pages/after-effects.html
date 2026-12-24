@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../css/style.css">
     <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
     <script src="../js/script.js" defer></script>
+    <script src="../js/weather.js" defer></script>
     <title>After Effects | Portfolio</title>
 </head>
 
@@ -21,14 +22,15 @@
 
             <nav>
                 <ul>
-                    <li><a href="illustrator.html">illustrator 일러스트레이터</a></li>
-                    <li><a href="photoshop.html">Photoshop 포토샵</a></li>
-                    <li><a href="figma.html">Figma 피그마</a></li>
-                    <li><a href="web.html">Web 웹</a></li>
-                    <li><a href="premiere-pro.html">Premiere Pro 프리미어프로</a></li>
-                    <li><a href="after-effects.html" aria-current="page">After Effects 애프터이펙트</a></li>
                     <li><a href="oliveyoung.html">올리브영 현대카드 Plus</a></li>
                     <li><a href="../index.html#nature-breeze">Graduation 졸업 작품</a></li>
+                    <li><a href="figma.html">Figma 피그마</a></li>
+                    <li><a href="premiere-pro.html">Premiere Pro 프리미어프로</a></li>
+                    <li><a href="after-effects.html" aria-current="page">After Effects 애프터이펙트</a></li>
+                    <li><a href="web.html">Web 웹</a></li>
+                    <li><a href="illustrator.html">illustrator 일러스트레이터</a></li>
+                    <li><a href="photoshop.html">Photoshop 포토샵</a></li>
+                    <li><a href="../index.html#about">About 소개</a></li>
                 </ul>
             </nav>
         </header>
@@ -40,19 +42,32 @@
                 <!-- 영상 하나가 article 하나입니다. 영상을 추가하거나 다른 페이지로 옮길 때는 article 전체를 복사하세요. -->
                 <article>
                     <h3>올리브영 현대카드 Plus 광고 영상</h3>
-                    <iframe class="video" src="https://www.youtube.com/embed/nOYCs-u31Zc?rel=0" title="올리브영 현대카드 Plus 광고 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                    <div class="share">
+                    <div class="info">
+                        <div>
+                            <p>매일 결제하지만 남는 건 영수증뿐인 하루를, 쓴 만큼 포인트가 쌓이는 하루로 바꿔 보여 주는 광고입니다. 커피, 쇼핑, 배달처럼 흔한 결제 순간을 따라가며 카드 혜택을 소개합니다.</p>
+                        </div>
+                        <dl>
+                            <div><dt>구분</dt><dd>개인 작업</dd></div>
+                            <div><dt>맡은 일</dt><dd>영상 기획, 모션 그래픽</dd></div>
+                            <div><dt>도구</dt><dd>After Effects, Higgsfield</dd></div>
+                            <div><dt>AI 활용</dt><dd>인물 장면과 동전 장면(Higgsfield)</dd></div>
+                        </dl>
+                    </div>
+                    <iframe class="video" data-poster="../images/main/after-oliveyoung.jpg" src="https://www.youtube.com/embed/nOYCs-u31Zc?rel=0" title="올리브영 현대카드 Plus 광고 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    <!-- 참여도: --share 숫자만 바꾸면 막대와 글자가 함께 바뀝니다 -->
+                    <div class="share" style="--share: 70">
                         <p class="share-title">작업 참여도</p>
-                        <!-- 본인 제작 막대 길이는 아래 width 값으로 바꿉니다. 나머지는 AI 활용 색으로 채워집니다 -->
-                        <div class="share-bar" aria-hidden="true"><span style="width: 70%"></span></div>
+                        <div class="share-bar" aria-hidden="true"><span></span></div>
                         <p class="share-label">
-                            <span>본인 제작 약 60~70% 이상</span>
+                            <span>본인 제작</span>
                             <span>AI 활용</span>
                         </p>
                     </div>
                     <p class="source">개인 포트폴리오용 비공식 작업입니다.<br>카드 이미지와 일부 상품 정보의 출처는 현대카드 공식 홈페이지이며, 권리는 각 권리자에게 있습니다.</p>
                 </article>
             </section>
+
+            <a href="web.html" class="next-work"><span>다음 작업</span><strong>웹 작품</strong></a>
         </main>
 
         <footer>
