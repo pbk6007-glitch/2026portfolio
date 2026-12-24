@@ -132,18 +132,6 @@ nav>ul>li>a:hover {
     box-shadow: 0 3px 0 var(--point-color);
 }
 
-/* 스크롤하면 메뉴바를 화면 위에 고정 (js/script.js가 nav에 fixed 클래스를 붙인다) */
-.fixed {
-    position: fixed;
-    width: 100%;
-    min-height: 60px; /* 좁은 화면에서 메뉴가 두 줄이 되어도 잘리지 않게 height 대신 min-height */
-    top: 0;
-    left: 0;
-    z-index: 20;
-    border-radius: 0;
-    background: rgb(251 249 228 / 0.92); /* 뒤 내용이 비치지 않게 더 진하게 */
-}
-
 .ment {
     text-align: center;
     margin: 70px 0;
@@ -1405,4 +1393,16 @@ section.wide>ul>li:only-child {
     height: 220px;
     pointer-events: none;
     opacity: 0.85; /* 숫자가 작을수록 옅어진다 */
+}
+
+/* 스크롤하면 메뉴바를 화면 위에 고정 (js/script.js가 nav에 fixed 클래스를 붙였다 뗀다) */
+.fixed{
+    position: fixed;
+    width: 100%;
+    min-height: 60px; /* 좁은 화면에서 메뉴가 두 줄이 되어도 잘리지 않게 height 대신 min-height */
+    top: 0;
+    left: 0;
+    z-index: 20;
+    border-radius: 0;
+    background: rgb(251 249 228 / 0.92); /* 뒤 내용이 비치지 않게 더 진하게 */
 }
