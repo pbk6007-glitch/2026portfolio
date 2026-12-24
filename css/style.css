@@ -272,3 +272,42 @@ section.gallery img {
     font-size: 28px;
     line-height: 1;
 }
+
+/* 피그마 페이지: 상세페이지를 나누지 않고 길게 보여주기 */
+section.detail>article {
+    width: 860px;
+    margin: 0 auto 150px;
+}
+
+section.detail h3 {
+    text-align: center;
+    font-size: 22px;
+    padding-bottom: 40px;
+    color: var(--point-color);
+}
+
+section.detail img {
+    height: auto;
+}
+
+section.detail img:hover {
+    transform: none;
+}
+
+/* 유튜브 영상 */
+section.detail .video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 4px;
+}
+
+/* 출처 문구 */
+section.detail .source {
+    padding-top: 30px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #c7c7c7;
+}
