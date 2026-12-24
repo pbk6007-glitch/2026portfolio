@@ -1407,3 +1407,52 @@ section.wide>ul>li:only-child {
     border-radius: 0;
     background: rgb(251 249 228 / 0.92); /* 뒤 내용이 비치지 않게 더 진하게 */
 }
+
+/* 소개부터 맨 아래까지: 찢어진 종이 (그림은 images/paper, 없애려면 index.html의 class="paper"를 지우면 된다) */
+.paper {
+    position: relative;
+    margin-top: 230px;
+    padding-bottom: 120px;
+    /* 글이 없는 양옆에 놓은 종이 조각 */
+    background:
+        url(../images/paper/scraps-1.svg) left 30px top 470px no-repeat,
+        url(../images/paper/scraps-2.svg) right 20px top 880px no-repeat,
+        url(../images/paper/scraps-3.svg) left 50px top 1520px no-repeat,
+        url(../images/paper/scraps-1.svg) right 30px bottom 860px no-repeat,
+        url(../images/paper/scraps-2.svg) left 30px bottom 190px no-repeat;
+}
+
+/* 창 양끝까지 이어지는 종이 바탕 */
+.paper::before {
+    content: "";
+    position: absolute;
+    inset: -1px 0;
+    z-index: -1;
+    border-image: linear-gradient(#FDFCF1, #FDFCF1) fill 0 / / 0 100vw;
+}
+
+/* 찢어진 가장자리: 위는 하늘색, 블루, 종이 세 겹이고 아래는 한 겹 */
+.paper::after {
+    content: "";
+    position: absolute;
+    inset: -170px 0 -70px;
+    z-index: -1;
+    border: solid transparent;
+    border-width: 170px 0 0;
+    border-image: url(../images/paper/torn-top.svg) 170 0 0 / 170px 0 0 / 0 100vw repeat;
+    pointer-events: none;
+}
+
+.paper>section:last-child::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -70px;
+    z-index: -1;
+    width: 100%;
+    height: 70px;
+    border: solid transparent;
+    border-width: 70px 0 0;
+    border-image: url(../images/paper/torn-bottom.svg) 70 0 0 / 70px 0 0 / 0 100vw repeat;
+    pointer-events: none;
+}
