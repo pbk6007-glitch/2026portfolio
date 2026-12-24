@@ -805,6 +805,42 @@ section.detail article .share {
     margin: 36px auto 0;
 }
 
+/* SNS 콘텐츠: 인스타그램 피드처럼 한 줄에 세 칸 */
+.feed {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    width: 860px;
+    margin: 0 auto 50px;
+}
+
+.feed>li {
+    display: block;
+    width: auto;
+}
+
+.feed a {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    border-radius: 4px;
+    background-color: rgb(91 136 178 / 0.18);
+    color: var(--sub-text-color);
+    font-size: 15px;
+}
+
+.feed a:focus-visible {
+    outline: 3px solid var(--ocean);
+    outline-offset: 2px;
+}
+
+.channel-links {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
 /* 메인 배너 */
 .banner {
     display: flex;
