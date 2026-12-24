@@ -126,34 +126,39 @@ const createFall = (type) => {
     };
 };
 
-const showWeather = (type) => {
-    const { name } = WEATHER_TYPES[type];
-    const fall = createFall(type);
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+// 화면 효과를 한 버튼으로 끄고 켠다. 크리스마스 효과(js/christmas.js)도 함께 쓴다
+const effects = [];
+const effectButton = document.createElement('button');
+effectButton.type = 'button';
+effectButton.className = 'weather-button';
 
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'weather-button';
-    document.body.append(button);
+const reduceEffects = window.matchMedia('(prefers-reduced-motion: reduce)');
+let isEffectOn = readStore('localStorage', 'weather-effect') !== false;
 
-    let isOn = readStore('localStorage', 'weather-effect') !== false;
-
-    const update = () => {
-        // 움직임 줄이기 설정이면 눈과 비, 버튼 모두 보이지 않는다
-        button.hidden = reduceMotion.matches;
-        button.textContent = `${name} 효과 ${isOn ? '끄기' : '켜기'}`;
-        if (isOn && !reduceMotion.matches) fall.start();
-        else fall.stop();
-    };
-
-    button.addEventListener('click', () => {
-        isOn = !isOn;
-        writeStore('localStorage', 'weather-effect', isOn);
-        update();
+const updateEffects = () => {
+    // 움직임 줄이기 설정이면 효과와 버튼 모두 보이지 않는다
+    effectButton.hidden = reduceEffects.matches;
+    effectButton.textContent = `${effects.map((effect) => effect.name).join('·')} 효과 ${isEffectOn ? '끄기' : '켜기'}`;
+    effects.forEach((effect) => {
+        if (isEffectOn && !reduceEffects.matches) effect.start();
+        else effect.stop();
     });
-    reduceMotion.addEventListener('change', update);
-    update();
 };
+
+const addEffect = (effect) => {
+    effects.push(effect);
+    document.body.append(effectButton);
+    updateEffects();
+};
+
+effectButton.addEventListener('click', () => {
+    isEffectOn = !isEffectOn;
+    writeStore('localStorage', 'weather-effect', isEffectOn);
+    updateEffects();
+});
+reduceEffects.addEventListener('change', updateEffects);
+
+const showWeather = (type) => addEffect({ name: WEATHER_TYPES[type].name, ...createFall(type) });
 
 // Open-Meteo 사용 조건에 따라 날씨를 쓴 곳에 출처를 적는다
 const showSource = (type) => {
