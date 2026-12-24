@@ -24,16 +24,16 @@
             <nav>
                 <ul>
                     <li><a href="oliveyoung.html" aria-current="page">올리브영 현대카드 Plus</a></li>
-                    <li><a href="nature-breeze.html">Graduation</a></li>
                     <li><a href="unove.html">UNOVE</a></li>
                     <li><a href="sirloin.html">Sirloin</a></li>
-                    <li><a href="paris-baguette.html">Paris Baguette</a></li>
-                    <li><a href="my-shoes.html">My Shoes</a></li>
                     <li><a href="premiere-pro.html">Premiere Pro</a></li>
                     <li><a href="after-effects.html">After Effects</a></li>
-                    <li><a href="web.html">Web</a></li>
+                    <li><a href="paris-baguette.html">Paris Baguette</a></li>
+                    <li><a href="my-shoes.html">My Shoes</a></li>
                     <li><a href="illustrator.html">Illustrator</a></li>
                     <li><a href="photoshop.html">Photoshop</a></li>
+                    <li><a href="web.html">Web</a></li>
+                    <li><a href="nature-breeze.html">Graduation</a></li>
                     <li><a href="../index.html#about">About</a></li>
                 </ul>
             </nav>
@@ -48,6 +48,7 @@
                     </div>
                     <dl>
                         <div><dt>구분</dt><dd>개인 작업</dd></div>
+                        <div><dt>기간</dt><dd>2026.12</dd></div>
                         <div><dt>맡은 일</dt><dd>영상 기획, 모션 그래픽, 상세페이지 디자인</dd></div>
                         <div><dt>도구</dt><dd>After Effects, Higgsfield, Figma</dd></div>
                         <div><dt>AI 활용</dt><dd>영상의 인물 장면과 동전 장면(Higgsfield)</dd></div>
@@ -65,7 +66,9 @@
 
                 <article>
                     <h3>광고 영상</h3>
-                    <iframe class="video" data-poster="../images/main/after-oliveyoung.jpg" src="https://www.youtube.com/embed/nOYCs-u31Zc?rel=0" title="올리브영 현대카드 Plus 광고 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    <!-- 화면에 보이면 소리 없이 자동 재생, 벗어나면 멈춤 (js/script.js) -->
+                    <video class="video" src="../videos/oliveyoung-ad.mp4" poster="../images/main/after-oliveyoung.jpg" width="1920" height="1080" controls muted playsinline preload="metadata" aria-label="올리브영 현대카드 Plus 광고 영상"></video>
+                    <p class="video-more"><a href="https://www.youtube.com/watch?v=nOYCs-u31Zc" target="_blank" rel="noopener">유튜브에서 보기</a></p>
 
                     <div class="part">
                         <h4>남은 건 영수증뿐</h4>
@@ -108,7 +111,10 @@
                 </article>
             </section>
 
-            <a href="nature-breeze.html" class="next-work"><span>다음 작업</span><strong>Nature Breeze 졸업 작품</strong></a>
+            <div class="work-nav" role="navigation" aria-label="다른 작업 보기">
+                <a href="nature-breeze.html" class="prev-work"><span>이전 작업</span><strong>Nature Breeze 졸업 작품</strong></a>
+                <a href="unove.html" class="next-work"><span>다음 작업</span><strong>UNOVE 웹페이지 디자인</strong></a>
+            </div>
         </main>
 
         <footer>
