@@ -119,3 +119,10 @@ document.querySelectorAll('.web-frame[data-crop]').forEach((frame) => {
     iframe.addEventListener('load', fitWithFonts);
     if (iframe.contentDocument?.readyState === 'complete') fitWithFonts();
 });
+
+// 연락: 메일 주소 이어 붙이기
+document.querySelectorAll('.email').forEach((link) => {
+    const address = `${link.dataset.id}@${link.dataset.domain}`;
+    link.textContent = address;
+    link.href = `mailto:${address}`;
+});
