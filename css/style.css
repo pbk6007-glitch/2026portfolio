@@ -476,3 +476,25 @@ section.detail article .share {
     font-size: 15px;
     color: #c7c7c7;
 }
+
+/* 피그마 페이지: 여러 화면을 이어서 보여주기 */
+.screens>img {
+    margin-bottom: 20px;
+}
+
+.screens .screen-pair {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.screens .screen-pair img {
+    width: 420px;
+}
+
+.screens h4 {
+    padding: 60px 0 24px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 500;
+}
