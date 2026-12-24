@@ -177,6 +177,10 @@ section.portrait .img-wrap {
     padding-bottom: 60px;
 }
 
+#nature-breeze>ul {
+    justify-content: center;
+}
+
 section img {
     width: 100%;
     height: 100%;
@@ -336,6 +340,61 @@ section.detail img {
 
 section.detail img:hover {
     transform: none;
+}
+
+/* 화면에는 숨기고 화면 읽기 프로그램에만 들리는 글자 */
+.blind {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+/* 상세페이지 White ver. / Black ver. 바꿔 보기 */
+.versions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 0 0 28px;
+    padding: 0;
+    border: 0;
+}
+
+.versions label {
+    position: relative;
+    padding: 12px 28px;
+    border: 1px solid var(--midnight);
+    border-radius: 999px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.versions input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.versions label:hover {
+    background-color: var(--sky);
+}
+
+.versions label:has(:checked) {
+    background-color: var(--midnight);
+    color: var(--pearl);
+}
+
+.versions label:has(:focus-visible) {
+    outline: 3px solid var(--ocean);
+    outline-offset: 3px;
+}
+
+.versions:has([value="white"]:checked)~.ver-black,
+.versions:has([value="black"]:checked)~.ver-white {
+    display: none;
 }
 
 /* 유튜브 영상 */
@@ -1046,8 +1105,9 @@ section.wide>ul>li:only-child {
 .web-frame {
     --pad: 0; /* 작품 둘레에 둘 흰 여백 */
     --scale: calc((860 - 2 * var(--pad)) / var(--w));
+    --over: calc(var(--scale) * 1.0035);
     width: 860px;
-    height: calc((var(--h) * var(--scale) + 2 * var(--pad)) * 1px);
+    height: calc((var(--h) * var(--scale) + 2 * var(--pad) - 1) * 1px);
     overflow: hidden;
     border-radius: 4px;
     box-shadow: 0 0 0 1px rgb(18 44 79 / 0.08), 0 8px 24px rgb(18 44 79 / 0.14);
@@ -1060,25 +1120,9 @@ section.wide>ul>li:only-child {
     height: calc(var(--view) * 1px);
     border: 0;
     clip-path: inset(calc(var(--y) * 1px) calc((1280 - var(--x) - var(--w)) * 1px) calc((var(--view) - var(--y) - var(--h)) * 1px) calc(var(--x) * 1px));
-    transform: translate(calc((var(--pad) - var(--x) * var(--scale)) * 1px), calc((var(--pad) - var(--y) * var(--scale)) * 1px)) scale(var(--scale));
+    /* 액자보다 1~2px 크게 놓아서 화면을 확대하거나 줄여도 가장자리에 흰 선이 비치지 않게 한다 */
+    transform: translate(calc((var(--pad) - var(--x) * var(--over) - 1.5) * 1px), calc((var(--pad) - var(--y) * var(--over) - 0.5) * 1px)) scale(var(--over));
     transform-origin: 0 0;
-}
-
-/* WHO WE ARE?: 화면을 줄일 때 종이비행기 그림 가장자리에 비치는 가는 선을 흰 테두리로 덮는다 */
-#who-we-are .web-frame {
-    position: relative;
-}
-
-#who-we-are .web-frame::after {
-    content: "";
-    position: absolute;
-    left: calc((var(--pad) + (439 - var(--x)) * var(--scale)) * 1px - 4px);
-    top: calc((var(--pad) + (392 - var(--y)) * var(--scale)) * 1px - 4px);
-    width: calc(800 * var(--scale) * 1px + 8px);
-    bottom: calc(var(--pad) * 1px - 4px);
-    box-sizing: border-box;
-    border: 6px solid #fff;
-    pointer-events: none;
 }
 
 /* 날씨 효과: 눈과 비 (js/weather.js) */

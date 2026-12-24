@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dongle&display=swap" rel="stylesheet">
+
+    <!-- 네이버 웹 폰트 (나눔스퀘어 네오) -->
+    <link href="https://hangeul.pstatic.net/hangeul_static/css/nanum-square-neo.css" rel="stylesheet">
+
+
+
+    <style>
+
+/* 눈누 폰트 (평창평화체) */
+@font-face {
+    font-family: 'PyeongchangPeace';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2206-02@1.0/PyeongChangPeace-Light.woff2') format('woff2');
+    font-weight: 300;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'PyeongchangPeace';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2206-02@1.0/PyeongChangPeace-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+}
+/* ---------------------------------------------------------------------------------------- */
+
+        *{/* 모든 요소 공통 스타일 */
+            font-family: 'NanumSquareNeo'; 
+            box-sizing: border-box; /* 크기의 기준을 테두리 선까지로 정하기 */
+            margin: 0; /* 모든 여백 제거 */
+        }
+
+        ul {      /*모든 리스트의 부호 없애기*/
+            list-style: none;
+            padding: 0;
+        }
+        
+        a {    /*모든 링크의 밑줄 없애기*/
+            text-decoration: none;
+        }
+
+        body {
+            background: #fff;
+            color: #222;
+        }
+
+        #header{
+            border: 1px solid #000;
+            width: 100%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .box {
+            /* border: 1px solid #f00; */
+            margin: 20px 0;
+            padding:  20px 0;
+
+        }
+
+        #title1 {
+            font-size: 1.5em;
+            color: #dc7dd7;
+            animation: title 0.5s ease-out both;
+        }
+        #title2 {
+            font-family: 'PyeongchangPeace';
+            font-size: 3.5em;
+            color: #30afff;
+            animation: title 0.8s 0.2s ease-out both;
+        }
+        #title2 span {
+            display: inline-block;
+            animation: bounce 0.6s ease-in-out infinite alternate;
+        }
+        #title2 span:nth-child(even) { animation-delay: 0.15s; }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+        #title3 {
+            font-size: 1.1em;
+            animation: title 0.5s 0.6s ease-out both;
+        }
+
+        @keyframes title { /* 타이틀 문자용 애니메이션 */
+            from {transform: translateY(200%);}
+            to{transform:translateY(0);}
+        }
+        
+        #more {
+            background: #eee;
+            border: none;
+            font-size: 1.1em;
+            padding: 10px 20px;
+            border-radius: 3px;
+            margin-top: 2em;
+            cursor: pointer;
+            transition: 0.3s;
+
+            animation: fade 1s 1s ease-out both ;
+        }
+
+        #more:hover {
+            padding: 10px 30px;
+            background: #4274d9; color: #fff;
+
+        }
+
+        @keyframes fade { /* 버튼, 종이비행기용 애니메이션 */
+            from {opacity: 0;}
+            to{opacity: 1;}
+        }
+
+        #box2 {
+            width: 100%; max-width: 800px;
+            margin-left: auto;
+
+            position: relative;
+            overflow: hidden;
+
+            animation: fade 1s 1.2s ease-out both;
+        }
+
+        #airplane { /* 종이비행기 이미지 */
+            width: 100%; display: block;
+        }
+
+        #cloud { /* 구름 이미지 */
+            position: absolute;
+            top: 0; right: 0;
+            height: 100%;
+            z-index: -1;
+            animation: cloud 45s 1.3s linear infinite both ; 
+        }
+
+        @keyframes cloud {
+            from {transform: translateX(0);}
+            to {transform: translateX(70%);}
+        }
+
+        @media screen and (max-width:450px){
+            
+        }
+
+    </style>
+    <!-- 웹 페이지 액자에 보여 주기 위한 사본입니다. 원본은 who-we-are.html이고, 아래 스타일만 더했습니다. -->
+    <style>
+        #header { /* 테두리 선을 숨기고 높이를 고정 */
+            border-color: transparent;
+            position: relative;
+            height: 1185px;
+        }
+
+        #box2 { /* 글꼴이 달라도 종이비행기 자리가 그대로이게 고정하고, 구름을 비행기 모양대로 오려서 가장자리 선을 없애기 */
+            position: absolute;
+            top: 390px;
+            right: 0;
+            clip-path: path("M734.81,18.16l-42.73,76.13-282.67-1.6,263.02,36.61,35.89,36.82-50.46-10.87,14.57-25.95-60.92,108.54-202.1-145.15L734.81,18.16ZM194,746.05l-64.18-220.63,21.75,209.56-10.36,52.15-8.48-57.07-64.07-16.72,61.17-187.93,131.79,238.27-67.61-17.64ZM589.33,493.99L108.35,60.55l404.44,489.53,25.69,128.65-73.91-93.31-192.89,141.38L108.35,60.55l666.14,297.72-185.16,135.71Z"); /* images/paperairplane.svg의 비행기 모양 */
+        }
+
+        #airplane { /* 구름을 직접 오렸으므로 흰 가림판은 숨기기 */
+            visibility: hidden;
+        }
+    </style>
+</head>
+
+
+<body>
+    <header id="header">
+
+        <div class="box">
+            <h3 id="title1">ABOUT</h3>
+        </div>
+
+        <div class="box">
+            <h1 id="title2"><span>W</span><span>H</span><span>O</span><span>&nbsp;</span><span>W</span><span>E</span><span>&nbsp;</span><span>A</span><span>R</span><span>E</span><span>?</span></h1>
+        </div>
+
+        <div class="box">
+            <p id="title3">혁신 창업기업을 위한 맞춤형 금융비금융 서비스를 종합 제공합니다.</p>
+        </div>
+
+        <button id="more">MORE</button>
+
+        <div id="box2">
+            <img src="images/paperairplane.svg" alt="종이비행기" id="airplane">
+            <img src="images/cloud.jpg" alt="구름 이미지" id="cloud">
+        </div>
+
+    </header>
+    
+</body>
+</html>
