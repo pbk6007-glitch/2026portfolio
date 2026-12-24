@@ -23,3 +23,74 @@ if (viewer) {
         if (e.target !== viewerImg) viewer.close();
     });
 }
+
+// 메인: 배너 옆으로 넘기기
+const slider = document.querySelector('.banner-slider');
+
+if (slider) {
+    const AUTO_TIME = 6000; // 자동으로 넘어가는 시간 (1000 = 1초)
+
+    const track = slider.querySelector('.banner-track');
+    const banners = [...track.children];
+    const prevButton = slider.querySelector('.banner-prev');
+    const nextButton = slider.querySelector('.banner-next');
+    const dotsBox = slider.querySelector('.banner-dots');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    let current = 0;
+    let timer;
+
+    // 끝에서 다음을 누르면 처음으로, 처음에서 이전을 누르면 끝으로 이동
+    const goTo = (index) => {
+        const target = (index + banners.length) % banners.length;
+        track.scrollTo({
+            left: target * track.clientWidth,
+            behavior: reduceMotion.matches ? 'auto' : 'smooth',
+        });
+    };
+
+    const dots = banners.map((banner, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `${i + 1}번째 배너 보기`);
+        dot.addEventListener('click', () => goTo(i));
+        dotsBox.append(dot);
+        return dot;
+    });
+
+    const showCurrent = () => {
+        dots.forEach((dot, i) => dot.setAttribute('aria-current', i === current));
+        // 화면에 없는 배너는 Tab 키로 이동하지 않게 한다
+        banners.forEach((banner, i) => { banner.tabIndex = i === current ? 0 : -1; });
+    };
+
+    const stop = () => clearTimeout(timer);
+
+    // 마우스를 올렸거나, 키보드로 선택했거나, 움직임 줄이기 설정이면 자동으로 넘기지 않는다
+    const start = () => {
+        stop();
+        if (reduceMotion.matches || document.hidden || slider.matches(':hover') || slider.querySelector(':focus-visible')) return;
+        timer = setTimeout(() => goTo(current + 1), AUTO_TIME);
+    };
+
+    // 버튼, 손가락, 자동 넘김 모두 스크롤로 움직이므로 여기서 현재 배너를 맞춘다
+    track.addEventListener('scroll', () => {
+        current = Math.round(track.scrollLeft / track.clientWidth);
+        showCurrent();
+        start();
+    });
+
+    prevButton.addEventListener('click', () => goTo(current - 1));
+    nextButton.addEventListener('click', () => goTo(current + 1));
+
+    slider.addEventListener('pointerenter', stop);
+    slider.addEventListener('pointerleave', start);
+    slider.addEventListener('focusin', start);
+    slider.addEventListener('focusout', () => setTimeout(start));
+    document.addEventListener('visibilitychange', start);
+    reduceMotion.addEventListener('change', start);
+
+    [prevButton, nextButton, dotsBox].forEach((el) => { el.hidden = false; });
+    showCurrent();
+    start();
+}

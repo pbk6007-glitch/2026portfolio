@@ -33,16 +33,45 @@
             </nav>
         </header>
 
-        <a href="pages/oliveyoung.html" class="banner">
-            <div class="banner-text">
-                <span class="banner-tag">개인 포트폴리오 작업 · 비공식</span>
-                <h2>같은 하루를<br>다르게 남기는 카드</h2>
-                <p>올리브영 현대카드 Plus</p>
-                <span>광고 영상 · 상세페이지</span>
-                <strong>작품 보기</strong>
+        <div class="banner-slider" role="region" aria-roledescription="carousel" aria-label="대표 작품 배너">
+            <!-- 배너 하나가 a 하나입니다. a를 추가하거나 순서를 바꾸면 아래쪽 점은 자동으로 맞춰집니다. -->
+            <div class="banner-track">
+                <a href="pages/oliveyoung.html" class="banner">
+                    <div class="banner-text">
+                        <span class="banner-tag">개인 포트폴리오 작업 · 비공식</span>
+                        <h2>같은 하루를<br>다르게 남기는 카드</h2>
+                        <p>올리브영 현대카드 Plus</p>
+                        <span>광고 영상 · 상세페이지</span>
+                        <strong>작품 보기</strong>
+                    </div>
+                    <img src="images/main/banner-oliveyoung.jpg" alt="부채꼴로 펼친 올리브영 현대카드 Plus 카드 디자인 다섯 장">
+                </a>
+
+                <a href="#nature-breeze" class="banner banner-nature">
+                    <div class="banner-text">
+                        <h2><img src="images/main/nature-breeze-logo.png" alt="Nature Breeze"></h2>
+                        <p>바쁜 일상을 벗어나<br>여행의 자유와 여유를 담은 브랜드</p>
+                        <span>섬유패션디자인전공 졸업 작품</span>
+                        <strong>작품 보기</strong>
+                    </div>
+                    <img src="images/main/banner.jpg" alt="Nature Breeze 의상을 입고 가방을 든 두 모델">
+                </a>
+
+                <a href="pages/premiere-pro.html" class="banner banner-baseball">
+                    <div class="banner-text">
+                        <h2>프로야구는 왜<br>이렇게 뜨거워졌을까</h2>
+                        <p>정보 영상</p>
+                        <span>프리미어프로</span>
+                        <strong>작품 보기</strong>
+                    </div>
+                    <img src="images/main/banner-baseball.jpg" alt="관중이 가득 찬 야구장에 표 한 장 999만 원이라고 적은 영상 썸네일">
+                </a>
             </div>
-            <img src="images/main/banner-oliveyoung.jpg" alt="부채꼴로 펼친 올리브영 현대카드 Plus 카드 디자인 다섯 장">
-        </a>
+
+            <button type="button" class="banner-arrow banner-prev" aria-label="이전 배너" hidden></button>
+            <button type="button" class="banner-arrow banner-next" aria-label="다음 배너" hidden></button>
+            <div class="banner-dots" hidden></div>
+        </div>
 
         <p class="ment">
             <strong>이론</strong>, <strong>실습</strong>, <strong>자격증</strong>까지<br>
