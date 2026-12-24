@@ -792,34 +792,48 @@ section li>em {
 }
 
 /* 페이지 맨 아래의 다음 작업 */
-.next-work {
+.work-nav {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
+    justify-content: space-between;
+    gap: 40px;
     width: 860px;
     max-width: 100%;
     margin: 0 auto;
     padding: 36px 0;
     border-top: 1px solid rgb(18 44 79 / 0.2);
     border-bottom: 1px solid rgb(18 44 79 / 0.2);
+    word-break: keep-all;
 }
 
-.next-work span {
+.work-nav a {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.work-nav .next-work {
+    text-align: right;
+}
+
+.work-nav span {
     font-size: 14px;
     color: var(--sub-text-color);
 }
 
-.next-work strong {
+.work-nav strong {
     font-size: 20px;
     font-weight: 600;
+}
+
+.prev-work strong::before {
+    content: "← ";
 }
 
 .next-work strong::after {
     content: " →";
 }
 
-.next-work:hover strong {
+.work-nav a:hover strong {
     color: var(--deep-ocean);
 }
 
