@@ -512,6 +512,17 @@ section.detail .video {
 }
 
 /* 파일로 열었을 때 영상 대신 보이는 썸네일 (js/script.js) */
+section.detail .video-more {
+    margin: 14px 0 0;
+    font-size: 15px;
+    text-align: right;
+}
+
+.video-more a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
 section.detail .video-link {
     position: relative;
     overflow: hidden;

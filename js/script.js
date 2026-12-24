@@ -133,7 +133,7 @@ if (location.protocol === 'file:') {
     document.querySelectorAll('iframe.video').forEach((video) => {
         const link = document.createElement('a');
         link.className = 'video video-link';
-        link.href = video.src.replace('/embed/', '/watch?v=').replace('?rel=0', '');
+        link.href = video.src.replace('/embed/', '/watch?v=').split('?rel')[0];
         link.target = '_blank';
         link.rel = 'noopener';
         link.setAttribute('aria-label', `${video.title} 유튜브에서 보기 (새 창)`);
@@ -148,4 +148,56 @@ if (location.protocol === 'file:') {
         link.append(poster, label);
         video.replaceWith(link);
     });
+}
+
+// 영상: 절반 넘게 보이면 소리 없이 자동으로 재생하고, 화면에서 벗어나면 멈춘다
+// 직접 멈췄거나 끝까지 본 영상, 움직임 줄이기 설정에서는 자동으로 재생하지 않는다
+const autoPlay = (element, play, pause) => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const state = { visible: false, stopped: false };
+
+    new IntersectionObserver(([entry]) => {
+        state.visible = entry.isIntersecting;
+        if (!state.visible) pause();
+        else if (!state.stopped && !reduceMotion.matches) play();
+    }, { threshold: 0.5 }).observe(element);
+
+    return {
+        onPlay: () => { state.stopped = false; },
+        onPause: () => { if (state.visible) state.stopped = true; },
+    };
+};
+
+// 폴더에 넣은 영상 파일
+document.querySelectorAll('video.video').forEach((video) => {
+    const { onPlay, onPause } = autoPlay(video, () => video.play().catch(() => {}), () => video.pause());
+    video.addEventListener('play', onPlay);
+    video.addEventListener('pause', onPause);
+});
+
+// 유튜브 영상 (주소에 enablejsapi=1이 있는 것만)
+const youtubeVideos = document.querySelectorAll('iframe.video[src*="enablejsapi=1"]');
+
+if (youtubeVideos.length) {
+    window.onYouTubeIframeAPIReady = () => {
+        youtubeVideos.forEach((iframe) => {
+            let handlers;
+            new YT.Player(iframe, {
+                events: {
+                    onReady: ({ target }) => {
+                        target.mute(); // 소리가 꺼져 있어야 브라우저가 자동 재생을 허락한다
+                        handlers = autoPlay(iframe, () => target.playVideo(), () => target.pauseVideo());
+                    },
+                    onStateChange: ({ data }) => {
+                        if (data === YT.PlayerState.PLAYING) handlers?.onPlay();
+                        if (data === YT.PlayerState.PAUSED || data === YT.PlayerState.ENDED) handlers?.onPause();
+                    },
+                },
+            });
+        });
+    };
+
+    const api = document.createElement('script');
+    api.src = 'https://www.youtube.com/iframe_api';
+    document.head.append(api);
 }
