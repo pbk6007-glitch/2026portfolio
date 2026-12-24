@@ -323,7 +323,7 @@ section.detail .source {
 
 /* 작업 참여도 진행바 */
 .share {
-    width: 420px;
+    width: 860px;
     max-width: 100%;
     margin: -24px auto 60px;
     font-size: 15px;
@@ -343,17 +343,17 @@ section.detail .source {
 }
 
 .share-bar {
-    height: 8px;
-    margin: 12px 0 10px;
-    border-radius: 4px;
-    background-color: #5c5c5c;
+    height: 16px;
+    margin: 14px 0 12px;
+    border-radius: 8px;
+    background-color: #7ea6cc;
     overflow: hidden;
 }
 
 .share-bar span {
     display: block;
     height: 100%;
-    border-radius: 4px;
+    border-right: 2px solid #333;
     background-color: var(--point-color);
 }
 
@@ -366,8 +366,8 @@ section.detail .source {
     color: var(--point-color);
 }
 
-.share-label span:only-child {
-    margin: 0 auto;
+.share-label span:last-child {
+    color: #9dc0e2;
 }
 
 /* 영상 아래에 넣을 때 */
