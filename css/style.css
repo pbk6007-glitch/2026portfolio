@@ -722,16 +722,29 @@ section.wide>ul>li:only-child {
     font-weight: 500;
 }
 
-/* 웹 페이지: 가로 1280px 화면을 작품 칸 폭(860px)에 맞춰 줄여서 보여준다 */
+/* 웹 페이지: 가로 1280px 화면에서 작품 부분만 잘라 칸 폭(860px)에 꽉 차게 보여준다 */
+#web>article {
+    margin-bottom: 120px;
+}
+
+#web h3 {
+    padding-bottom: 12px;
+}
+
+#web .more-button-wrap {
+    margin: 36px 0 0;
+}
+
 .web-desc {
-    margin-bottom: 20px;
+    margin-bottom: 24px;
     text-align: center;
 }
 
 .web-frame {
-    --scale: calc(860 / 1280);
+    --pad: 0; /* 작품 둘레에 둘 흰 여백 */
+    --scale: calc((860 - 2 * var(--pad)) / var(--w));
     width: 860px;
-    height: calc(var(--h) * var(--scale) * 1px);
+    height: calc((var(--h) * var(--scale) + 2 * var(--pad)) * 1px);
     overflow: hidden;
     border-radius: 4px;
     box-shadow: 0 0 0 1px rgb(18 44 79 / 0.08), 0 8px 24px rgb(18 44 79 / 0.14);
@@ -741,10 +754,28 @@ section.wide>ul>li:only-child {
 .web-frame>iframe {
     display: block;
     width: 1280px;
-    height: calc(var(--h) * 1px);
+    height: calc(var(--view) * 1px);
     border: 0;
-    transform: scale(var(--scale));
+    clip-path: inset(calc(var(--y) * 1px) calc((1280 - var(--x) - var(--w)) * 1px) calc((var(--view) - var(--y) - var(--h)) * 1px) calc(var(--x) * 1px));
+    transform: translate(calc((var(--pad) - var(--x) * var(--scale)) * 1px), calc((var(--pad) - var(--y) * var(--scale)) * 1px)) scale(var(--scale));
     transform-origin: 0 0;
+}
+
+/* WHO WE ARE?: 화면을 줄일 때 종이비행기 그림 가장자리에 비치는 가는 선을 흰 테두리로 덮는다 */
+#who-we-are .web-frame {
+    position: relative;
+}
+
+#who-we-are .web-frame::after {
+    content: "";
+    position: absolute;
+    left: calc((var(--pad) + (439 - var(--x)) * var(--scale)) * 1px - 4px);
+    top: calc((var(--pad) + (392 - var(--y)) * var(--scale)) * 1px - 4px);
+    width: calc(800 * var(--scale) * 1px + 8px);
+    bottom: calc(var(--pad) * 1px - 4px);
+    box-sizing: border-box;
+    border: 6px solid #fff;
+    pointer-events: none;
 }
 
 /* 날씨 효과: 눈과 비 (js/weather.js) */

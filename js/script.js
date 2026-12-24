@@ -94,3 +94,28 @@ if (slider) {
     showCurrent();
     start();
 }
+
+// 웹: 글꼴에 따라 작품 높이가 조금씩 달라지므로, 실제 크기를 재서 액자를 꽉 맞춘다
+// 파일을 더블클릭해서 열면 브라우저가 크기를 알려 주지 않아 HTML에 적어 둔 값을 그대로 쓴다
+document.querySelectorAll('.web-frame[data-crop]').forEach((frame) => {
+    const iframe = frame.querySelector('iframe');
+
+    const fit = () => {
+        const work = iframe.contentDocument?.querySelector(frame.dataset.crop);
+        if (!work?.clientHeight) return;
+
+        const box = work.getBoundingClientRect();
+        frame.style.setProperty('--x', box.left + work.clientLeft + 1); // clientLeft, clientTop은 테두리 두께, 1px씩 더 안쪽을 잘라 선이 비치지 않게 한다
+        frame.style.setProperty('--y', box.top + work.clientTop + 1);
+        frame.style.setProperty('--w', work.clientWidth - 2);
+        frame.style.setProperty('--h', work.clientHeight - 2);
+    };
+
+    const fitWithFonts = () => {
+        fit();
+        iframe.contentDocument?.fonts.ready.then(fit);
+    };
+
+    iframe.addEventListener('load', fitWithFonts);
+    if (iframe.contentDocument?.readyState === 'complete') fitWithFonts();
+});
