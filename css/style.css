@@ -142,6 +142,11 @@ section.portrait .img-wrap {
     aspect-ratio: 2 / 3;
 }
 
+/* 졸업 작품: 페이지 맨 아래 여유 공간 */
+#nature-breeze {
+    padding-bottom: 200px;
+}
+
 section img {
     width: 100%;
     height: 100%;
