@@ -28,6 +28,7 @@
 }
 
 html {
+    min-width: 1530px; /* 창이 좁아 옆으로 스크롤해도 배경이 끊기지 않게 */
     scroll-behavior: smooth;
     scroll-padding-top: 110px; /* 페이지 안에서 이동할 때 고정된 메뉴바에 가려지지 않게 */
 }
@@ -507,6 +508,7 @@ section.detail img:hover {
 section.detail .video {
     display: block;
     width: 100%;
+    height: auto; /* HTML에 적은 원본 높이(1080) 대신 아래 비율을 따른다 */
     aspect-ratio: 16 / 9;
     border: 0;
     border-radius: 4px;
