@@ -312,11 +312,65 @@ section.detail .source {
     color: #c7c7c7;
 }
 
-/* 작업 참여도 */
+/* 졸업 작품 소개 */
 .credit {
     margin: -34px 0 50px;
     text-align: center;
     font-size: 16px;
     line-height: 1.7;
     color: #c7c7c7;
+}
+
+/* 작업 참여도 진행바 */
+.share {
+    width: 420px;
+    max-width: 100%;
+    margin: -24px auto 60px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #c7c7c7;
+}
+
+.share-title {
+    text-align: center;
+    color: white;
+}
+
+.share-title span {
+    margin-left: 6px;
+    font-size: 14px;
+    color: #c7c7c7;
+}
+
+.share-bar {
+    height: 8px;
+    margin: 12px 0 10px;
+    border-radius: 4px;
+    background-color: #5c5c5c;
+    overflow: hidden;
+}
+
+.share-bar span {
+    display: block;
+    height: 100%;
+    border-radius: 4px;
+    background-color: var(--point-color);
+}
+
+.share-label {
+    display: flex;
+    justify-content: space-between;
+}
+
+.share-label span:first-child {
+    color: var(--point-color);
+}
+
+.share-label span:only-child {
+    margin: 0 auto;
+}
+
+/* 영상 아래에 넣을 때 */
+section.detail article .share {
+    margin: 36px auto 0;
 }
