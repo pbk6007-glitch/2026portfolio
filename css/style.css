@@ -356,13 +356,130 @@ section.detail .source {
     color: var(--sub-text-color);
 }
 
-/* 졸업 작품 소개 */
-.credit {
-    margin: -34px 0 50px;
-    text-align: center;
+/* 작품 안내: 왼쪽은 설명, 오른쪽은 구분·맡은 일·도구 */
+.info {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 50px;
+    width: 860px;
+    max-width: 100%;
+    margin: 0 auto 60px;
     font-size: 16px;
     line-height: 1.7;
+    word-break: keep-all;
+}
+
+.info ul {
+    margin-top: 16px;
+    padding-left: 20px;
+}
+
+.info li {
+    list-style: disc;
+}
+
+.info dl>div {
+    display: flex;
+    gap: 20px;
+    padding: 11px 0;
+    border-top: 1px solid rgb(18 44 79 / 0.2);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.info dl>div:last-child {
+    border-bottom: 1px solid rgb(18 44 79 / 0.2);
+}
+
+.info dt {
+    flex: none;
+    width: 62px;
     color: var(--sub-text-color);
+}
+
+/* 제목 바로 아래에 올 때 */
+h2+.info {
+    margin-top: -10px;
+}
+
+.info+.share {
+    margin-top: 0;
+}
+
+/* 작품을 단계나 장면별로 설명할 때 */
+.part {
+    padding: 60px 0 24px;
+    text-align: center;
+    word-break: keep-all;
+}
+
+.info+.part {
+    padding-top: 0;
+}
+
+.part h4 {
+    margin-bottom: 12px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.part p {
+    max-width: 620px;
+    margin: 0 auto;
+    line-height: 1.7;
+    color: var(--sub-text-color);
+}
+
+.shots {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.shots img {
+    border-radius: 4px;
+}
+
+/* 작품 이름 아래의 분류 */
+section li>em {
+    display: block;
+    margin-top: 4px;
+    text-align: center;
+    font-size: 13px;
+    font-style: normal;
+    color: var(--sub-text-color);
+}
+
+/* 페이지 맨 아래의 다음 작업 */
+.next-work {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 860px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 36px 0;
+    border-top: 1px solid rgb(18 44 79 / 0.2);
+    border-bottom: 1px solid rgb(18 44 79 / 0.2);
+}
+
+.next-work span {
+    font-size: 14px;
+    color: var(--sub-text-color);
+}
+
+.next-work strong {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.next-work strong::after {
+    content: " →";
+}
+
+.next-work:hover strong {
+    color: var(--deep-ocean);
 }
 
 /* 작업 참여도 진행바 */
@@ -657,6 +774,16 @@ section.detail article .share {
     padding-top: 40px;
 }
 
+#featured>ul {
+    max-width: 1140px;
+    margin: 0 auto;
+    column-gap: 40px;
+}
+
+#featured>ul>li {
+    width: 550px;
+}
+
 /* 메인: 가로로 넓은 작품 칸 */
 section.wide>ul {
     justify-content: center;
@@ -690,6 +817,11 @@ section.wide>ul a:hover strong {
     text-underline-offset: 6px;
 }
 
+section.wide>ul p {
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
 section.wide>ul span {
     font-size: 15px;
     color: var(--sub-text-color);
@@ -713,13 +845,6 @@ section.wide>ul>li:only-child {
 
 .screens .screen-pair img {
     width: 420px;
-}
-
-.screens h4 {
-    padding: 60px 0 24px;
-    text-align: center;
-    font-size: 18px;
-    font-weight: 500;
 }
 
 /* 웹 페이지: 가로 1280px 화면에서 작품 부분만 잘라 칸 폭(860px)에 꽉 차게 보여준다 */
