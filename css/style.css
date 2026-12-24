@@ -835,6 +835,12 @@ section.detail article .share {
     outline-offset: 2px;
 }
 
+.channel-links {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
 /* 메인 배너 */
 .banner {
     display: flex;
