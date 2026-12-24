@@ -267,6 +267,17 @@ section.gallery img {
     height: auto;
 }
 
+/* 네온사인 작품만 한 줄로 모아서 보여주는 목록 */
+section.gallery>ul.neon {
+    display: flex;
+    flex-wrap: nowrap;
+    padding-bottom: 0;
+}
+
+section.gallery>ul.neon>li {
+    min-width: 0;
+}
+
 /* 작품 크게 보기 */
 .viewer {
     margin: auto;
