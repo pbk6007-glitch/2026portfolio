@@ -89,9 +89,10 @@ header>h1>a {
     font-family: inherit;
 }
 
+/* 화면이 좁으면 메뉴가 잘리지 않고 다음 줄로 넘어간다 */
 nav {
-    width: 100%;
-    height: 60px;
+    width: min(100%, 100vw - 40px);
+    min-height: 60px;
     background: rgb(251 249 228 / 0.55);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
@@ -104,16 +105,26 @@ nav {
 
 nav>ul {
     display: flex;
-    width: 100%;
-    height: 100%;
+    flex-wrap: wrap;
     justify-content: space-evenly;
     align-items: center;
+    gap: 4px 16px;
+    padding: 11px 20px;
     font-size: 17px;
 }
 
 nav>ul>li>a {
+    display: block;
     transition: all 0.2s;
     padding: 6px 0;
+}
+
+@media (max-width: 1400px) {
+    nav>ul {
+        display: grid;
+        grid-template-columns: repeat(6, auto);
+        justify-items: center;
+    }
 }
 
 nav>ul>li>a:hover {
@@ -181,12 +192,41 @@ section.portrait .img-wrap {
     justify-content: center;
 }
 
+section.detail>.lead,
+#nature-breeze>.lead {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+/* 졸업 작품 페이지: 종이비행기 사진 위의 로고 */
+.logo-cover {
+    display: grid;
+    align-items: center;
+    aspect-ratio: 17 / 8;
+    padding-left: 44px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.35) 45%, transparent 70%), url(../images/main/banner-nature.jpg) center / cover;
+}
+
+.logo-cover>img {
+    width: 340px;
+}
+
+.stack {
+    display: grid;
+    gap: 20px;
+}
+
 .insta-links {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
     gap: 12px;
     margin-top: 40px;
+}
+
+.part+.insta-links {
+    margin-top: 0;
 }
 
 .insta-links a {
