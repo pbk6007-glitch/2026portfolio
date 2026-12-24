@@ -758,6 +758,15 @@ section li>em {
     background-color: var(--midnight);
 }
 
+/* AI를 쓰지 않은 작업(100%)은 막대를 끝까지 채우고 이름 하나만 가운데에 */
+.share[style*="100"] .share-bar span {
+    border-right: 0;
+}
+
+.share-label:not(:has(span+span)) {
+    justify-content: center;
+}
+
 .share-label {
     display: flex;
     justify-content: space-between;
@@ -778,7 +787,7 @@ section li>em {
     background-color: var(--midnight);
 }
 
-.share-label span:last-child::before {
+.share-label span:nth-child(2)::before {
     background-color: var(--ocean);
 }
 
@@ -787,7 +796,7 @@ section li>em {
     content: " " counter(percent) "%";
 }
 
-.share-label span:last-child::after {
+.share-label span:nth-child(2)::after {
     counter-reset: percent calc(100 - var(--share));
 }
 
